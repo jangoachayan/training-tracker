@@ -8,123 +8,173 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --color-bg:#ffffff;--color-bg-secondary:#f5f5f5;--color-bg-tertiary:#efefef;
-  --color-text:#1a1a1a;--color-text-secondary:#555;--color-text-tertiary:#888;
-  --color-border:#e0e0e0;--color-border-secondary:#ccc;
-  --color-info-bg:#e6f1fb;--color-info-text:#185fa5;--color-info-border:#378add;
-  --color-success-bg:#eaf3de;--color-success-text:#3b6d11;--color-success-border:#639922;
-  --color-warning-bg:#faeeda;--color-warning-text:#854f0b;--color-warning-border:#ba7517;
-  --color-danger-bg:#fcebeb;--color-danger-text:#a32d2d;--color-danger-border:#e24b4a;
-  --radius-md:8px;--radius-lg:12px;
-  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --bg:#fff;--bg2:#f5f5f5;--bg3:#efefef;
+  --tx:#1a1a1a;--tx2:#555;--tx3:#999;
+  --bd:#e0e0e0;--bd2:#ccc;
+  --info-bg:#e6f1fb;--info-tx:#185fa5;--info-bd:#378add;
+  --ok-bg:#eaf3de;--ok-tx:#3b6d11;--ok-bd:#639922;
+  --warn-bg:#faeeda;--warn-tx:#854f0b;--warn-bd:#ba7517;
+  --danger-bg:#fcebeb;--danger-tx:#a32d2d;--danger-bd:#e24b4a;
+  --rmd:8px;--rlg:12px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
 }
-@media(prefers-color-scheme:dark){
-  :root{
-    --color-bg:#1a1a1a;--color-bg-secondary:#242424;--color-bg-tertiary:#2e2e2e;
-    --color-text:#f0f0f0;--color-text-secondary:#aaa;--color-text-tertiary:#777;
-    --color-border:#333;--color-border-secondary:#444;
-    --color-info-bg:#0c2a45;--color-info-text:#85b7eb;--color-info-border:#185fa5;
-    --color-success-bg:#172b0a;--color-success-text:#97c459;--color-success-border:#3b6d11;
-    --color-warning-bg:#2a1a05;--color-warning-text:#ef9f27;--color-warning-border:#854f0b;
-    --color-danger-bg:#2a0f0f;--color-danger-text:#f09595;--color-danger-border:#a32d2d;
-  }
-}
-body{font-family:var(--font-sans);background:var(--color-bg-tertiary);color:var(--color-text);min-height:100vh}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1c1c1c;--bg2:#252525;--bg3:#2e2e2e;
+  --tx:#f0f0f0;--tx2:#aaa;--tx3:#666;
+  --bd:#333;--bd2:#444;
+  --info-bg:#0c2a45;--info-tx:#85b7eb;--info-bd:#185fa5;
+  --ok-bg:#172b0a;--ok-tx:#97c459;--ok-bd:#3b6d11;
+  --warn-bg:#2a1a05;--warn-tx:#ef9f27;--warn-bd:#854f0b;
+  --danger-bg:#2a0f0f;--danger-tx:#f09595;--danger-bd:#a32d2d;
+}}
+body{font-family:var(--font);background:var(--bg3);color:var(--tx);min-height:100vh}
 .app{max-width:820px;margin:0 auto;padding:16px}
-.page-title{font-size:18px;font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--color-text)}
-.top-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px}
-.stat{background:var(--color-bg);border-radius:var(--radius-md);padding:12px 14px;border:0.5px solid var(--color-border)}
-.stat-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.page-title{font-size:17px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+/* stats */
+.top-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--bg);border-radius:var(--rmd);padding:12px 14px;border:.5px solid var(--bd)}
+.stat-label{font-size:11px;color:var(--tx2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
 .stat-value{font-size:22px;font-weight:500}
-.stat-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
-.week-overview{background:var(--color-bg);border-radius:var(--radius-lg);border:0.5px solid var(--color-border);padding:14px 16px;margin-bottom:12px}
+.stat-sub{font-size:11px;color:var(--tx3);margin-top:2px}
+/* week grid */
+.week-card{background:var(--bg);border-radius:var(--rlg);border:.5px solid var(--bd);padding:14px 16px;margin-bottom:12px}
 .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
-.week-day-cell{background:var(--color-bg-secondary);border-radius:var(--radius-md);padding:8px 4px;text-align:center;cursor:pointer;border:0.5px solid transparent;transition:border-color .15s}
-.week-day-cell:hover{border-color:var(--color-border-secondary)}
-.week-day-cell.today{border-color:var(--color-info-border)!important}
-.week-day-cell.current-view{border-color:var(--color-info-border);background:var(--color-info-bg)}
-.week-day-cell.done{background:var(--color-success-bg);border-color:var(--color-success-border)}
-.week-day-cell.rest-day{opacity:.65}
-.wd-num{font-size:15px;font-weight:500}
-.wd-label{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
-.wd-dot{width:6px;height:6px;border-radius:50%;background:var(--color-border);margin:4px auto 0}
-.wd-dot.done-dot{background:var(--color-success-text)}
-.wd-dot.partial-dot{background:var(--color-warning-text)}
-.section-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);display:flex;align-items:center;gap:6px}
+.wdc{background:var(--bg2);border-radius:var(--rmd);padding:8px 4px;text-align:center;cursor:pointer;border:.5px solid transparent;transition:border-color .15s}
+.wdc:hover{border-color:var(--bd2)}
+.wdc.today{border-color:var(--info-bd)!important}
+.wdc.cur{border-color:var(--info-bd);background:var(--info-bg)}
+.wdc.done{background:var(--ok-bg);border-color:var(--ok-bd)}
+.wdc.rest{opacity:.65}
+.wd-n{font-size:15px;font-weight:500}
+.wd-l{font-size:10px;color:var(--tx2);margin-top:2px}
+.wd-dot{width:6px;height:6px;border-radius:50%;background:var(--bd);margin:4px auto 0}
+.wd-dot.d{background:var(--ok-tx)}
+.wd-dot.p{background:var(--warn-tx)}
+/* nav */
 .nav-bar{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.nav-btn{background:var(--color-bg);border:0.5px solid var(--color-border-secondary);border-radius:var(--radius-md);padding:7px 12px;font-size:13px;cursor:pointer;color:var(--color-text);display:flex;align-items:center;gap:6px;font-family:var(--font-sans)}
-.nav-btn:hover{background:var(--color-bg-secondary)}
+.nbtn{background:var(--bg);border:.5px solid var(--bd2);border-radius:var(--rmd);padding:7px 12px;font-size:13px;cursor:pointer;color:var(--tx);display:flex;align-items:center;gap:6px;font-family:var(--font)}
+.nbtn:hover{background:var(--bg2)}
 .day-label{font-size:14px;font-weight:500}
-.day-jump{margin-left:auto;display:flex;align-items:center;gap:6px}
-.day-jump select{padding:6px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);font-size:13px;cursor:pointer;font-family:var(--font-sans)}
-.tabs{display:flex;gap:0;border-bottom:0.5px solid var(--color-border);margin-bottom:12px}
-.tab{padding:9px 14px;font-size:13px;cursor:pointer;color:var(--color-text-secondary);border-bottom:2px solid transparent;margin-bottom:-1px;font-family:var(--font-sans);background:transparent;border-left:none;border-right:none;border-top:none}
-.tab.active{color:var(--color-text);border-bottom-color:var(--color-text);font-weight:500}
-.session-card{background:var(--color-bg);border:0.5px solid var(--color-border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:12px}
-.session-header{padding:14px 16px;border-bottom:0.5px solid var(--color-border);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
-.session-title{font-size:17px;font-weight:500;display:flex;align-items:center;gap:8px}
-.session-sub{font-size:12px;color:var(--color-text-secondary);margin-top:4px}
-.phase-badge{font-size:11px;padding:3px 8px;border-radius:var(--radius-md);font-weight:500}
-.phase-Foundation{background:var(--color-info-bg);color:var(--color-info-text)}
-.phase-Build{background:var(--color-success-bg);color:var(--color-success-text)}
-.phase-Integration{background:var(--color-warning-bg);color:var(--color-warning-text)}
-.progress-ring-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
-.progress-ring-label{font-size:10px;color:var(--color-text-secondary)}
-.complete-banner{background:var(--color-success-bg);border-radius:var(--radius-md);padding:10px 14px;margin:12px 16px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-success-text);font-weight:500}
+.djump{margin-left:auto}
+.djump select{padding:6px 8px;border:.5px solid var(--bd2);border-radius:var(--rmd);background:var(--bg);color:var(--tx);font-size:13px;cursor:pointer;font-family:var(--font)}
+/* tabs */
+.tabs{display:flex;gap:0;border-bottom:.5px solid var(--bd);margin-bottom:12px;overflow-x:auto}
+.tab{padding:9px 13px;font-size:13px;cursor:pointer;color:var(--tx2);border-bottom:2px solid transparent;margin-bottom:-1px;font-family:var(--font);background:transparent;border-left:none;border-right:none;border-top:none;white-space:nowrap}
+.tab.active{color:var(--tx);border-bottom-color:var(--tx);font-weight:500}
+/* session card */
+.scard{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--rlg);overflow:hidden;margin-bottom:12px}
+.shdr{padding:14px 16px;border-bottom:.5px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
+.stitle{font-size:17px;font-weight:500;display:flex;align-items:center;gap:8px}
+.ssub{font-size:12px;color:var(--tx2);margin-top:4px}
+.pbadge{font-size:11px;padding:3px 8px;border-radius:var(--rmd);font-weight:500}
+.pF{background:var(--info-bg);color:var(--info-tx)}
+.pB{background:var(--ok-bg);color:var(--ok-tx)}
+.pI{background:var(--warn-bg);color:var(--warn-tx)}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ring-lbl{font-size:10px;color:var(--tx2)}
+.cbanner{background:var(--ok-bg);border-radius:var(--rmd);padding:10px 14px;margin:12px 16px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ok-tx);font-weight:500}
+.inj-banner{background:var(--danger-bg);border:.5px solid var(--danger-bd);border-radius:var(--rmd);padding:10px 14px;margin:12px 16px 0;display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--danger-tx);line-height:1.5}
+/* exercise table */
 .rest-card{padding:32px 16px;text-align:center}
 .rest-title{font-size:15px;font-weight:500;margin:12px 0 6px}
-.rest-desc{font-size:13px;color:var(--color-text-secondary)}
-.rest-opt{margin-top:8px;font-size:12px;color:var(--color-text-tertiary)}
-.rest-check-label{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;cursor:pointer;margin-top:16px}
-table.ex-table{width:100%;border-collapse:collapse;font-size:13px}
-table.ex-table thead th{background:var(--color-bg-secondary);padding:8px 10px;text-align:left;font-weight:500;font-size:11px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border);text-transform:uppercase;letter-spacing:.04em}
-table.ex-table thead th:not(:first-child){text-align:center}
-table.ex-table tbody tr{border-bottom:0.5px solid var(--color-border)}
-table.ex-table tbody tr:last-child{border-bottom:none}
-table.ex-table tbody tr.block-header td{background:var(--color-bg-secondary);font-weight:500;font-size:11px;color:var(--color-text-secondary);padding:6px 10px;letter-spacing:.04em;text-transform:uppercase}
-table.ex-table tbody td{padding:10px 10px;vertical-align:middle}
-table.ex-table tbody td:not(:first-child){text-align:center}
-.ex-name{font-weight:500;max-width:220px}
-.ex-cue{font-size:11px;font-weight:400;color:var(--color-text-secondary);margin-top:2px}
-.ex-inj{font-size:11px;color:var(--color-danger-text);margin-top:2px;display:flex;align-items:center;gap:3px}
-.load-badge{font-size:12px;font-weight:500;padding:2px 7px;background:var(--color-info-bg);color:var(--color-info-text);border-radius:var(--radius-md)}
-.log-input{width:64px;padding:5px 6px;border:0.5px solid var(--color-border-secondary);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);font-size:13px;text-align:center;font-family:var(--font-sans)}
-.log-input:focus{outline:none;border-color:var(--color-info-border);box-shadow:0 0 0 2px var(--color-info-bg)}
-.done-check{width:20px;height:20px;cursor:pointer;accent-color:var(--color-success-text)}
-.pain-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:0.5px solid var(--color-border);flex-wrap:wrap}
-.pain-label{font-size:12px;color:var(--color-text-secondary);white-space:nowrap}
-input[type=range]{flex:1;min-width:80px;max-width:200px;accent-color:var(--color-info-border)}
-.pain-val{font-size:12px;font-weight:500;white-space:nowrap;min-width:130px}
-.pain-ok{color:var(--color-success-text)}
-.pain-warn{color:var(--color-warning-text)}
-.pain-danger{color:var(--color-danger-text)}
-.notes-row{display:flex;gap:8px;padding:10px 16px 14px;border-top:0.5px solid var(--color-border)}
-textarea.notes-input{flex:1;padding:7px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);font-size:13px;resize:vertical;min-height:52px;font-family:var(--font-sans)}
-textarea.notes-input:focus{outline:none;border-color:var(--color-info-border)}
-.save-btn{padding:7px 14px;border:0.5px solid var(--color-info-border);border-radius:var(--radius-md);background:transparent;color:var(--color-info-text);font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;font-family:var(--font-sans);align-self:flex-start}
-.save-btn:hover{background:var(--color-info-bg)}
-.save-btn.saved{border-color:var(--color-success-border);color:var(--color-success-text);background:var(--color-success-bg)}
-.history-list{display:flex;flex-direction:column;gap:6px}
-.hist-item{background:var(--color-bg);border:0.5px solid var(--color-border);border-radius:var(--radius-md);padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;cursor:pointer}
-.hist-item:hover{background:var(--color-bg-secondary)}
-.hist-session{font-weight:500;font-size:13px}
-.hist-date{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
-.hist-notes{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
-.hist-pct{font-size:13px;font-weight:500;color:var(--color-success-text);white-space:nowrap;margin-left:12px}
-.empty-state{padding:32px;text-align:center;color:var(--color-text-secondary);font-size:14px;background:var(--color-bg);border-radius:var(--radius-lg);border:0.5px solid var(--color-border)}
-.equip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:16px}
-.equip-card{background:var(--color-bg);border:0.5px solid var(--color-border);border-radius:var(--radius-md);padding:12px 14px}
-.equip-weight{font-size:18px;font-weight:500;margin-bottom:4px}
-.equip-role{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
-.equip-phase{font-size:10px;font-weight:500;padding:2px 6px;border-radius:var(--radius-md);display:inline-block;margin-top:6px}
-.equip-section-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin:16px 0 8px;display:flex;align-items:center;gap:6px}
-.injury-note{background:var(--color-danger-bg);border:0.5px solid var(--color-danger-border);border-radius:var(--radius-md);padding:10px 14px;margin:12px 16px 0;display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--color-danger-text);line-height:1.5}
+.rest-desc{font-size:13px;color:var(--tx2)}
+.rest-opt{margin-top:8px;font-size:12px;color:var(--tx3)}
+.rcheck{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;cursor:pointer;margin-top:16px}
+table.ext{width:100%;border-collapse:collapse;font-size:13px}
+table.ext thead th{background:var(--bg2);padding:8px 10px;text-align:left;font-weight:500;font-size:11px;color:var(--tx2);border-bottom:.5px solid var(--bd);text-transform:uppercase;letter-spacing:.04em}
+table.ext thead th:not(:first-child){text-align:center}
+table.ext tbody tr{border-bottom:.5px solid var(--bd)}
+table.ext tbody tr:last-child{border-bottom:none}
+table.ext tbody tr.bh td{background:var(--bg2);font-weight:500;font-size:11px;color:var(--tx2);padding:6px 10px;letter-spacing:.04em;text-transform:uppercase}
+table.ext tbody td{padding:10px;vertical-align:middle}
+table.ext tbody td:not(:first-child){text-align:center}
+.en{font-weight:500}
+.ec{font-size:11px;font-weight:400;color:var(--tx2);margin-top:2px}
+.ei{font-size:11px;color:var(--danger-tx);margin-top:2px;display:flex;align-items:center;gap:3px}
+.lbadge{font-size:12px;font-weight:500;padding:2px 7px;background:var(--info-bg);color:var(--info-tx);border-radius:var(--rmd)}
+.linput{width:64px;padding:5px 6px;border:.5px solid var(--bd2);border-radius:var(--rmd);background:var(--bg);color:var(--tx);font-size:13px;text-align:center;font-family:var(--font)}
+.linput:focus{outline:none;border-color:var(--info-bd)}
+.dcheck{width:20px;height:20px;cursor:pointer;accent-color:var(--ok-tx)}
+.pain-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:.5px solid var(--bd);flex-wrap:wrap}
+.pain-lbl{font-size:12px;color:var(--tx2);white-space:nowrap}
+input[type=range]{flex:1;min-width:80px;max-width:200px;accent-color:var(--info-bd)}
+.pval{font-size:12px;font-weight:500;white-space:nowrap;min-width:130px}
+.pok{color:var(--ok-tx)}.pwarn{color:var(--warn-tx)}.pdanger{color:var(--danger-tx)}
+.notes-row{display:flex;gap:8px;padding:10px 16px 14px;border-top:.5px solid var(--bd)}
+textarea.ni{flex:1;padding:7px 10px;border:.5px solid var(--bd2);border-radius:var(--rmd);background:var(--bg);color:var(--tx);font-size:13px;resize:vertical;min-height:52px;font-family:var(--font)}
+textarea.ni:focus{outline:none;border-color:var(--info-bd)}
+.sbtn{padding:7px 14px;border:.5px solid var(--info-bd);border-radius:var(--rmd);background:transparent;color:var(--info-tx);font-size:13px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;font-family:var(--font);align-self:flex-start}
+.sbtn:hover{background:var(--info-bg)}
+.sbtn.saved{border-color:var(--ok-bd);color:var(--ok-tx);background:var(--ok-bg)}
+/* history */
+.hlist{display:flex;flex-direction:column;gap:6px}
+.hitem{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--rmd);padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;cursor:pointer}
+.hitem:hover{background:var(--bg2)}
+.hs{font-weight:500;font-size:13px}
+.hd{font-size:11px;color:var(--tx2);margin-top:2px}
+.hn{font-size:11px;color:var(--tx3);margin-top:4px}
+.hp{font-size:13px;font-weight:500;color:var(--ok-tx);white-space:nowrap;margin-left:12px}
+.empty{padding:32px;text-align:center;color:var(--tx2);font-size:14px;background:var(--bg);border-radius:var(--rlg);border:.5px solid var(--bd)}
+/* equipment */
+.egrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.ecard{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--rmd);padding:12px 14px}
+.ew{font-size:18px;font-weight:500;margin-bottom:4px}
+.er{font-size:11px;color:var(--tx2);line-height:1.5}
+.ep{font-size:10px;font-weight:500;padding:2px 6px;border-radius:var(--rmd);display:inline-block;margin-top:6px}
+.esec{font-size:13px;font-weight:500;color:var(--tx2);margin:16px 0 8px;display:flex;align-items:center;gap:6px}
+/* ===== EXERCISE LIBRARY ===== */
+.lib-search{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.lib-search input{flex:1;min-width:160px;padding:8px 12px;border:.5px solid var(--bd2);border-radius:var(--rmd);background:var(--bg);color:var(--tx);font-size:14px;font-family:var(--font)}
+.lib-search input:focus{outline:none;border-color:var(--info-bd)}
+.lib-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fchip{padding:5px 12px;border-radius:20px;border:.5px solid var(--bd2);font-size:12px;cursor:pointer;background:var(--bg);color:var(--tx2);font-family:var(--font)}
+.fchip.on{background:var(--info-bg);color:var(--info-tx);border-color:var(--info-bd)}
+.lib-grid{display:flex;flex-direction:column;gap:10px}
+.excard{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--rlg);overflow:hidden}
+.excard-hdr{padding:14px 16px;border-bottom:.5px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-start;gap:8px;cursor:pointer;user-select:none}
+.excard-hdr:hover{background:var(--bg2)}
+.excard-name{font-size:15px;font-weight:500}
+.excard-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:10px;font-weight:500;padding:2px 7px;border-radius:var(--rmd)}
+.tag-strength{background:var(--info-bg);color:var(--info-tx)}
+.tag-power{background:var(--warn-bg);color:var(--warn-tx)}
+.tag-carry{background:var(--ok-bg);color:var(--ok-tx)}
+.tag-mobility{background:#f0e6fb;color:#5b2d8e}
+.tag-rehab{background:var(--danger-bg);color:var(--danger-tx)}
+.tag-core{background:#e6f0fb;color:#1a5a8e}
+.tag-inj{background:var(--danger-bg);color:var(--danger-tx);display:flex;align-items:center;gap:3px}
+.excard-chevron{font-size:18px;color:var(--tx3);flex-shrink:0;transition:transform .2s}
+.excard-chevron.open{transform:rotate(180deg)}
+.excard-body{display:none;padding:0}
+.excard-body.open{display:block}
+.ex-illus{width:100%;height:220px;background:var(--bg2);border-bottom:.5px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--tx3);position:relative;overflow:hidden}
+.ex-illus-placeholder{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.5}
+.ex-illus-placeholder i{font-size:48px}
+.ex-illus-placeholder span{font-size:12px}
+.ex-illus-upload{position:absolute;bottom:10px;right:10px}
+.upload-btn{padding:5px 10px;border:.5px solid var(--bd2);border-radius:var(--rmd);background:var(--bg);color:var(--tx2);font-size:11px;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:var(--font)}
+.upload-btn:hover{background:var(--bg2)}
+.upload-input{display:none}
+.ex-illus img{width:100%;height:100%;object-fit:contain;padding:8px}
+.ex-content{padding:16px}
+.ex-section{margin-bottom:14px}
+.ex-section-title{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.ex-desc{font-size:13px;color:var(--tx);line-height:1.7}
+.cue-list{display:flex;flex-direction:column;gap:6px}
+.cue-item{display:flex;gap:8px;font-size:13px;color:var(--tx);line-height:1.5}
+.cue-num{font-size:11px;font-weight:500;color:var(--info-tx);background:var(--info-bg);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ex-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ex-meta-item{background:var(--bg2);border-radius:var(--rmd);padding:8px 10px}
+.ex-meta-label{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx3);margin-bottom:3px}
+.ex-meta-val{font-size:13px;font-weight:500;color:var(--tx)}
+.phase-pill{font-size:11px;padding:3px 8px;border-radius:var(--rmd);font-weight:500;display:inline-block}
+section-label{font-size:12px;font-weight:500;color:var(--tx2);display:flex;align-items:center;gap:6px}
 @media(max-width:600px){
   .app{padding:10px}
-  .session-header{flex-direction:column}
-  table.ex-table thead th:nth-child(3),table.ex-table tbody td:nth-child(3){display:none}
-  .week-day-cell{padding:6px 2px}
-  .wd-num{font-size:13px}
+  table.ext thead th:nth-child(3),table.ext tbody td:nth-child(3){display:none}
+  .wdc{padding:6px 2px}
+  .wd-n{font-size:13px}
+  .ex-meta-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -137,124 +187,243 @@ const SI=["ti-barbell","ti-moon","ti-bolt","ti-rotate-clockwise","ti-moon","ti-l
 const PW=w=>w<=4?"Foundation":w<=8?"Build":"Integration";
 const PK=p=>p==="Foundation"?"P1":p==="Build"?"P2":"P3";
 
+/* ─── EXERCISE LIBRARY DATA ──────────────────────────────────────────── */
+const LIBRARY=[
+{id:"kb-row-single",name:"Single-arm KB row",cat:"strength",tags:["strength","left-arm"],
+ phase:"All phases",muscles:"Lats, rhomboids, rear deltoid, bicep",
+ sets:"3–5 sets",reps:"12 reps each arm",load:"12kg (Ph1) → 14kg (Ph2) → 18kg (Ph3)",
+ desc:"Place your right hand and right knee on a bench for support. Hold the KB in the left hand, arm hanging straight down. Back is flat — horizontal to the floor like a table. Drive your left elbow up and back, pulling the KB toward your hip (not your armpit). Pause at the top for 1 full second — squeeze the lat. Lower slowly over 3 full seconds back to the start. Complete all reps on the left, then switch to the right at the same load.",
+ cues:["Back flat as a table — no rounding at any point","Drive the elbow back, not out to the side","1-second pause at the top of every rep","3-second controlled descent — never drop","LEFT arm always equals or leads RIGHT arm load","No twisting of the torso — keep hips square to the floor"]},
+{id:"kb-row-alt",name:"Single-KB alternating row",cat:"strength",tags:["strength","left-arm"],
+ phase:"Phase 1 (Session C)",muscles:"Lats, rhomboids, erector spinae, bicep",
+ sets:"3 sets",reps:"12 reps each arm",load:"12kg (Ph1) → 14kg (Ph2)",
+ desc:"Same technique as the single-arm KB row above, but alternating within each set using one KB. Left arm rows first for 12 reps, then set the KB down cleanly and switch to the right. This replaces the bilateral row given only one KB per weight is available. The alternating approach still achieves bilateral symmetry — left arm always leads, right arm always matches.",
+ cues:["Left arm ALWAYS goes first on every set","Set the KB down between arms — do not swing it across","Same strict form: flat back, elbow drives back, 3-sec descent","Rest equally between left and right as you do between full sets","If left arm fails before 12 reps — match that number on the right"]},
+{id:"kb-swing",name:"KB swings",cat:"strength",tags:["strength","power"],
+ phase:"All phases",muscles:"Glutes, hamstrings, erector spinae, core, lats",
+ sets:"3–5 sets",reps:"15 reps",load:"12kg (Ph1) → 14kg (Ph2) → 20kg (Ph3)",
+ desc:"Stand feet shoulder-width apart, KB on the floor in front. Hinge at hips (push them back), grip the KB, and hike it back through your legs. Drive your hips forward explosively — squeeze glutes hard at the top. The KB floats to chest height driven entirely by the hip snap, not by the arms pulling it up. Arms are just ropes connecting your hips to the bell. At the top: hips locked out, glutes squeezed, core tight, KB floating. Let it swing back, hinge immediately, and repeat.",
+ cues:["ALL power comes from the HIPS — not the arms, not the shoulders","Hike the KB back between the legs like a football snap","At the top: glutes squeezed, hips fully extended, stand tall","Keep the back flat throughout — never round","The KB rises from hip power, floats at chest height, then drops back","Sharp exhale on every hip drive"]},
+{id:"push-up-exp",name:"Explosive push-up",cat:"strength",tags:["strength","power"],
+ phase:"All phases",muscles:"Pectorals, triceps, anterior deltoid, serratus anterior",
+ sets:"3–5 sets",reps:"10 reps (Ph1) → 15–20 reps (Ph3)",load:"Bodyweight",
+ desc:"Start in a standard push-up position: hands just wider than shoulder-width, body a straight line from heels to crown. Lower your chest to the floor under control (2 seconds down). At the bottom, drive explosively through your palms to launch your hands off the floor — aim for maximum height. Land with soft elbows (slight bend on contact). The explosive concentric phase is what trains the fast-twitch fibres critical for paddle power and tennis groundstrokes.",
+ cues:["Controlled descent (2 sec down), explosive drive up","Full body tension — don't let hips sag or pike","Maximum vertical height on each rep","Land with soft elbows — never lock out on landing","Reset fully before each rep — this is not a fast bounce","Straight line from heels to crown throughout"]},
+{id:"pallof",name:"Pallof press",cat:"core",tags:["core","strength"],
+ phase:"All phases",muscles:"Transverse abdominis, obliques, glutes, hip stabilisers",
+ sets:"3–5 sets",reps:"12 reps each side",load:"Medium resistance band",
+ desc:"Attach a resistance band to an anchor at chest height. Stand side-on to the anchor, feet shoulder-width. Hold the band with both hands at the centre of your chest. Brace your core hard — create 360° tension around your spine. Press your hands straight out in front until arms are fully extended. Hold 2 seconds. Return to chest. The anti-rotation tension increases as arms extend. This trains the deep core stabilisers that prevent rotation under load — critical for both sports.",
+ cues:["Stand perpendicular to the anchor point","Brace the core BEFORE pressing — not after","Press directly out — no diagonal drift","Do NOT let your body rotate toward or away from the anchor","Exhale as you press out, inhale as you return","Switch sides — same reps both sides"]},
+{id:"dead-bug",name:"Dead bug + arm extension",cat:"core",tags:["core"],
+ phase:"All phases",muscles:"Transverse abdominis, multifidus, hip flexors, shoulder stabilisers",
+ sets:"3–5 sets",reps:"10 reps each side",load:"Bodyweight",
+ desc:"Lie on your back, arms pointing straight up toward the ceiling, knees bent at 90° directly above hips. Press your lower back flat into the floor — maintain this contact throughout every rep. Slowly lower your right arm backward toward the floor while simultaneously lowering your left leg toward the floor. Stop just before your lower back lifts. Hold 2 seconds. Return both to start. Repeat opposite side (left arm, right leg).",
+ cues:["Lower back MUST stay flat on the floor throughout every rep","Move slowly — 3 seconds out, 2-second hold, 3 seconds back","Opposite arm and leg move simultaneously","Breathe out as you lower the limbs","If the back lifts, reduce range of motion — quality over depth"]},
+{id:"kb-press",name:"KB press (single arm)",cat:"strength",tags:["strength","left-arm"],
+ phase:"Phase 1 (Session C)",muscles:"Deltoid (anterior, medial), tricep, upper trapezius",
+ sets:"3 sets",reps:"10 reps each arm",load:"12kg (Ph1) → 14kg (Ph2)",
+ desc:"Stand feet shoulder-width apart, KB in the left hand at shoulder height. The KB sits on the outside of the forearm — wrist is straight, not bent back. Press straight up overhead until the arm is fully extended, bicep near the ear. Lower slowly back to shoulder. Complete all reps left, then repeat right at the same load. This rebuilds overhead pressing strength in the recovering left arm under careful bilateral symmetry monitoring.",
+ cues:["Wrist straight — KB sits on the back of the forearm, not the palm","Brace the core and squeeze the glute on the pressing side","Press straight up — not forward","Ear near the bicep at lockout — do not lean away","Control the descent — no dropping the elbow","Left first, right matches — same load always"]},
+{id:"farmer-carry",name:"Single-KB farmer's carry",cat:"carry",tags:["carry","strength"],
+ phase:"All phases",muscles:"Grip, forearms, shoulder girdle, quadratus lumborum, core, traps",
+ sets:"3–4 sets",reps:"60 sec total (Ph1) → 90 sec (Ph3)",load:"12kg (Ph1) → 14kg (Ph2) → 20kg (Ph3)",
+ desc:"Hold the KB in your right hand at your side. Stand tall: shoulder packed back and down, chest up, core braced. Walk at a controlled pace for half the prescribed time, set the KB down cleanly, switch to the left hand and complete the second half. Left hand always completes the set. Your body should look as if you are carrying nothing — relaxed face, tall spine, eyes forward. The single-hand carry demands more anti-lateral lean discipline than a two-hand carry.",
+ cues:["Right hand first every set — left hand always completes the set","Shoulders packed back and down — no shrugging on either side","When switching hands: set down, reset posture, pick up, continue","Do NOT lean toward the weight — the lean is the failure","Tall posture throughout — if you're leaning, drop one weight tier","Breathe normally — do not hold your breath"]},
+{id:"suitcase-carry",name:"Suitcase carry",cat:"carry",tags:["carry","strength"],
+ phase:"All phases",muscles:"Quadratus lumborum, obliques, grip, shoulder girdle, glutes",
+ sets:"3–4 sets",reps:"45 sec each side (Ph1) → 75 sec (Ph3)",load:"12kg (Ph1) → 14kg (Ph2) → 20kg (Ph3)",
+ desc:"Hold a single KB in one hand at your side — like carrying a heavy suitcase. Walk at a controlled pace. Your spine must remain perfectly upright: resist the natural urge to lean away from the weight. This anti-lateral lean trains the quadratus lumborum and obliques under real-world load. Left side is the critical side — complete all reps left, then right. This exercise directly mimics the stabilisation demands of a surfing wipeout recovery.",
+ cues:["Do NOT lean away from the weight — this is an anti-lean exercise","Keep the non-loaded shoulder level with the loaded shoulder","Core braced — 360° tension around your spine","Tall posture, eyes forward","If you lean, drop the load — the lean is the failure","Complete left side first, right side matches"]},
+{id:"jump-squat",name:"Jump squat + 180° rotation",cat:"power",tags:["power"],
+ phase:"All phases",muscles:"Quadriceps, glutes, calves, core rotators, vestibular system",
+ sets:"3–5 sets",reps:"8 reps (Ph1) → 12 reps (Ph3)",load:"Bodyweight",
+ desc:"Stand feet shoulder-width apart. Perform a controlled squat to parallel or below. Drive explosively through your legs, jump vertically, and rotate 180° in the air, landing facing the opposite direction. Absorb the landing by bending at knees and hips simultaneously — no stiff-legged landing. Immediately squat from the landing position and jump back to start. This is the most sport-specific power exercise in the programme.",
+ cues:["Full squat down before jumping — don't cheat the depth","Rotate in the air — not on the ground","Land SOFTLY: knees track over toes, hips drive back","Eyes focused on a fixed point to assist rotation orientation","If landing is noisy, reduce jump height until soft","Each rep is explosive — do not pace yourself"]},
+{id:"lateral-bounds",name:"Lateral bounds",cat:"power",tags:["power"],
+ phase:"All phases",muscles:"Glutes (medius and maximus), quads, calves, ankle stabilisers",
+ sets:"3–5 sets",reps:"30 sec (Ph1) → 45 sec (Ph3)",load:"Bodyweight",
+ desc:"Stand on your right leg, slight bend in the knee. Drive off the right foot laterally — leap sideways as far as possible. Land on your LEFT foot only, absorbing through a bent knee. Stick the landing for 1 second (balance check). Drive back to the right. The distance of the bound is less important than the quality of the landing — a controlled, balanced single-leg landing is the training stimulus. Phase 2 adds a crossover step after each bound.",
+ cues:["Stick every single landing for 1 second before the next bound","Land on a bent knee — never straight-legged","Drive from the hip, not just the calf","Keep the torso upright on landing — no crumpling forward","Equal distance and height in both directions","Phase 2+: add crossover step after each bound landing"]},
+{id:"serve-shadow",name:"LEFT explosive serve shadow",cat:"power",tags:["power","left-arm"],
+ phase:"All phases",muscles:"Internal rotators, tricep, wrist pronators, core, obliques",
+ sets:"3–5 sets",reps:"30 sec (Ph1) → 45 sec (Ph3)",load:"Bodyweight",
+ desc:"Stand in your natural tennis service stance. Mimic your full LEFT-arm service motion at maximum speed with no racquet: full trophy position (left elbow at shoulder height, arm coiled back), full shoulder rotation through the swing, full pronation and follow-through. Focus on: maximum internal shoulder rotation, explosive trunk rotation, and full LEFT arm extension at contact point. This restores the neuromuscular pattern of explosive left-arm serve mechanics after injury.",
+ cues:["Full speed — this is a POWER exercise, not a stretch","Trophy position: left elbow at shoulder height before acceleration","Full trunk rotation — don't arm-swing only","Complete follow-through every single rep","STOP immediately if elbow or forearm pain appears","The swing initiates from hip rotation, not the arm"]},
+{id:"popup-squat",name:"Pop-up to squat",cat:"power",tags:["power"],
+ phase:"All phases",muscles:"Hip flexors, quads, glutes, core, chest (push phase)",
+ sets:"3–5 sets",reps:"10 reps (Ph1) → 12 reps (Ph3)",load:"Bodyweight",
+ desc:"Lie face down on a mat, hands under your shoulders — the position you are in just before a surfing pop-up. In one explosive motion: push up from the mat, bring both feet forward simultaneously, and land in a squat stance (feet slightly wider than shoulder-width, toes angled out 30–45°). Hold the squat for 1 second, assessing balance and hip position, then lower back to prone and repeat. This is the most direct land-based simulation of the surfing pop-up in the programme.",
+ cues:["One explosive movement — not a two-step process","Land with feet wide enough for a stable surf stance","Knees tracking over toes on landing","Hold the squat for 1 second — check: weight centred? Hips low?","As fitness builds: increase explosive height, not just speed","Visualise actually standing up on the wave"]},
+{id:"rot-bounds",name:"Rotational bounds",cat:"power",tags:["power"],
+ phase:"All phases",muscles:"Obliques, glutes, hip rotators, quadriceps, calves",
+ sets:"3–5 sets",reps:"30 sec (Ph1) → 45 sec (Ph3)",load:"Bodyweight",
+ desc:"Stand with feet hip-width, slight bend in knees. Drive through your left leg while simultaneously rotating your hips and torso 90° to the right, bounding laterally to land on your right foot. Immediately drive back with a full hip and torso rotation, bounding back to your left. The rotation must come from the hip and core — not just the arms. This is the bridge between strength and sport.",
+ cues:["Rotation initiates from the hips — arms follow","Drive through the ground — do not float","Land in balance each time before the next bound","Keep eyes forward — head does not rotate with hips","Full 90° hip rotation — half-rotations defeat the purpose","This movement mirrors a surfing turn and a tennis groundstroke"]},
+{id:"kb-snatch",name:"Single-arm KB snatch",cat:"strength",tags:["strength","power","left-arm"],
+ phase:"Phase 2+ only",muscles:"Glutes, hamstrings, shoulder girdle, tricep, wrist extensors",
+ sets:"4 sets",reps:"6 reps (Ph2) → 8 reps (Ph3)",load:"12kg (Ph2) → 16kg (Ph3)",
+ desc:"This exercise is introduced in Phase 2 (Week 5) only — do not attempt in Phase 1. Start with KB on the floor between your feet. Hike the KB back through your legs (like a swing) then in one continuous explosive movement: drive the hips forward and pull the KB upward, keeping it close to your body. As it reaches chest height, punch your hand through the handle so your palm faces forward and the KB flips over the wrist to rest on the back of the forearm in the overhead position. Arm fully extended overhead. Lower by reversing.",
+ cues:["PHASE 2 INTRODUCTION ONLY — do not rush this exercise","Keep the KB close to the body on the way up — no wide arc","Punch through the handle before it reaches head height","The KB should land gently on the back of the forearm — not crash","Any wrist or elbow discomfort: drop load by 20% immediately","Perfect technique before adding load — ever"]},
+{id:"wrist-curls",name:"Wrist curls — LEFT (rehab)",cat:"rehab",tags:["rehab","left-arm"],
+ phase:"All phases",muscles:"Wrist flexors, flexor carpi radialis, flexor carpi ulnaris",
+ sets:"2–3 sets",reps:"15 reps (Ph1) → 20 reps (Ph3)",load:"Light band (Ph1) → 12kg KB fingertip grip (Ph2+)",
+ desc:"Sit on a bench or chair. Rest your left forearm on your thigh with the palm facing UP, wrist hanging off the knee. Phase 1: loop a light resistance band under your foot, hold the end in the left hand. Phase 2+: hold the 12kg KB by the handle with fingertip grip only — the weight hangs. Starting with the wrist in full extension (dropped back), curl the wrist upward as far as comfortable. Pause 1 second at the top. Lower slowly over 3 full seconds. The slow lowering (eccentric) phase is the therapeutic component.",
+ cues:["Sit down — do NOT perform standing","Forearm rested and supported on the thigh throughout","Phase 1: band looped under foot, constant tension","Phase 2+: FINGERTIP GRIP ONLY — do not full-grip the KB handle","SLOW lowering: 3 full seconds — the eccentric is the therapy","STOP if any sharp pain in medial (inner) elbow"]},
+{id:"wrist-ext",name:"Wrist extensions — LEFT (rehab)",cat:"rehab",tags:["rehab","left-arm"],
+ phase:"All phases",muscles:"Wrist extensors, extensor carpi radialis, extensor carpi ulnaris",
+ sets:"2–3 sets",reps:"15 reps (Ph1) → 20 reps (Ph3)",load:"Light band (Ph1) → 12kg KB fingertip grip (Ph2+)",
+ desc:"Sit on a bench or chair. Rest your left forearm on your thigh with the palm facing DOWN, wrist hanging off the knee. Phase 1: loop a light resistance band under your foot, hold the end in the left hand palm-down. Phase 2+: hold the 12kg KB by the handle with fingertip grip, palm facing down. Starting with the wrist in full flexion (dropped forward), extend the wrist upward as far as comfortable. Pause 1 second at the top. Lower slowly over 3 full seconds back to full flexion.",
+ cues:["Sit down — palm facing DOWN (opposite to wrist curls)","Phase 1: band under foot, palm down hold","Phase 2+: FINGERTIP GRIP ONLY on the KB","SLOW lowering: 3 full seconds — eccentric is the therapy","Full range: complete flexion at bottom, full extension at top","STOP if sharp pain in lateral (outer) elbow"]},
+{id:"rot-core",name:"Rotational core work (band)",cat:"core",tags:["core","power"],
+ phase:"Phase 3 only",muscles:"Obliques, transverse abdominis, hip rotators, glutes",
+ sets:"3 sets",reps:"12 reps each side",load:"Medium resistance band",
+ desc:"Attach a resistance band to a fixed anchor at chest height. Stand perpendicular to the anchor, feet shoulder-width apart. Hold the band with both hands at chest. Rotate away from the anchor — drive through your hips and core — extending your arms as you rotate. Hold 1 second at end range. Return under control. This directly mirrors the torso rotation mechanics of a surfing cutback and a tennis groundstroke.",
+ cues:["Rotation begins at the HIPS — not the shoulders","Brace the core before each rep","Full rotation to end range on every rep","Control the return — do not let the band snap you back","Eyes follow the hands through the rotation","This is the highest-specificity exercise in the programme"]},
+{id:"sleeper",name:"Sleeper stretch — LEFT arm",cat:"mobility",tags:["mobility","rehab","left-arm"],
+ phase:"All phases (Mobility Day)",muscles:"Posterior shoulder capsule, posterior rotator cuff",
+ sets:"3 sets",reps:"75 sec each",load:"Bodyweight",
+ desc:"Lie on your left side, left arm extended out at shoulder height, palm facing down. Use your right hand to gently press the left wrist toward the floor — this creates internal rotation of the left shoulder. Feel a deep stretch in the posterior shoulder capsule. Keep your shoulder blade stable against the mat — do not allow it to wing outward or shrug upward. This is the most important injury-prevention stretch for the left arm in this programme.",
+ cues:["Lie on left side — arm at exactly shoulder height","Right hand applies GENTLE pressure on left wrist","Feel the stretch deep in the back of the shoulder — not the elbow","Keep shoulder blade stable — no shrugging","Breathe steadily into the stretch — do not hold breath","If sharp pain: stop immediately and reduce range"]},
+{id:"9090",name:"90/90 hip stretch",cat:"mobility",tags:["mobility"],
+ phase:"All phases (Mobility Day)",muscles:"Hip external and internal rotators, glutes, piriformis",
+ sets:"3 sets",reps:"75–90 sec each side",load:"Bodyweight",
+ desc:"Sit on the floor: front leg at 90° (hip external rotation), back leg at 90° (hip internal rotation). Sit tall, then hinge forward over the front shin while maintaining an upright torso — do not round the lower back. Switch sides. This opens both hip rotators simultaneously and is critical for the deep stance required in surfing.",
+ cues:["Sit tall before hinging forward — no rounded lower back","Hinge from the hip, not the spine","Feel the stretch in the front hip's glute and outer hip","Breathe into the resistance on each exhale","Switch sides — both sides equally important","Progress: aim to get the chest closer to the shin each week"]},
+{id:"pigeon",name:"Pigeon pose",cat:"mobility",tags:["mobility"],
+ phase:"All phases (Mobility Day)",muscles:"Glutes (maximus, medius), piriformis, hip external rotators",
+ sets:"2–3 sets",reps:"90 sec each side",load:"Bodyweight",
+ desc:"From plank position: bring your right knee behind your right wrist, extend the left leg back. Square hips to the floor — do not let them tilt sideways. Walk hands forward and lower the chest toward the floor. Breathe into the resistance. The depth of the stretch should increase with each exhale. Switch sides.",
+ cues:["Square hips to the floor — tilting reduces the stretch significantly","Walk hands far forward to increase depth","Breathe into the stretch — relax with each exhale","Do not force depth — let gravity do the work over time","Keep the back foot pointing straight back","This directly improves surfing pop-up hip rotation"]},
+{id:"couch",name:"Couch stretch",cat:"mobility",tags:["mobility"],
+ phase:"All phases (Mobility Day)",muscles:"Hip flexors (rectus femoris, iliopsoas), quadriceps",
+ sets:"2–3 sets",reps:"75–90 sec each side",load:"Bodyweight",
+ desc:"Kneel with one shin vertical against a wall behind you. Front foot flat on floor, front knee at 90°. Drive hips forward and squeeze the rear glute intensely to deepen the hip flexor stretch. Hold the torso upright — do not lean back into the wall. This is critical for surfing pop-up mobility: tight hip flexors are one of the most common limiters for a clean pop-up.",
+ cues:["Squeeze the rear glute hard — this is what creates the stretch","Torso stays upright — do not lean back","Front knee tracks directly over the front foot","Drive the hips FORWARD, not just up","Breathe steadily throughout","Tight hip flexors limit your surfing pop-up more than almost anything else"]},
+{id:"box-breathing",name:"Box breathing + meditation",cat:"mobility",tags:["mobility"],
+ phase:"All phases (Mobility Day)",muscles:"Diaphragm, autonomic nervous system",
+ sets:"—",reps:"9 min (Ph1) → 19 min (Ph3)",load:"—",
+ desc:"Inhale for 4 counts — Hold for 4 counts — Exhale for 4 counts — Hold for 4 counts. This is one cycle. Repeat continuously. Activates the parasympathetic nervous system, reduces cortisol, and sharpens focus. Extend counts to 5 then 6 as breath capacity improves across the programme. The meditation component is a full body scan: systematically relax each body part from feet to crown with each breath cycle.",
+ cues:["4 in – 4 hold – 4 out – 4 hold (progress to 5, then 6)","Keep the breath smooth — no gasping or forcing","Let thoughts pass like clouds — return to the breath count","Full body scan: consciously relax each area on exhale","This is a training skill, not a passive activity — treat it seriously","Consistency here reduces cortisol and improves recovery speed"]},
+];
+
 const EX={
 "Strength + Mobility":{
 P1:[
   {n:"Warm-up — Cat-cow, 90/90 hip, arm/wrist circles, box breathing",s:"—",l:"BW",r:"7 min",t:"block"},
-  {n:"LEFT-arm KB row",s:"3",l:"12kg",r:"12",c:"3-sec descent. 1-sec pause at top. Back flat as a table.",t:"main",inj:true},
-  {n:"RIGHT-arm KB row",s:"3",l:"12kg",r:"12",c:"Always matches LEFT load. No exceptions.",t:"main"},
-  {n:"Explosive push-up",s:"3",l:"BW",r:"10",c:"Max height each rep. Soft elbow landing — never lock out.",t:"main"},
-  {n:"KB swings",s:"3",l:"12kg",r:"15",c:"ALL power from the hips. Arms are just ropes.",t:"main"},
-  {n:"Pallof press (each side)",s:"3",l:"Band",r:"12 ea",c:"Brace core BEFORE pressing. Zero rotation allowed.",t:"main"},
-  {n:"Dead bug + arm extension",s:"3",l:"BW",r:"10 ea",c:"Lower back FLAT throughout. 3 sec out, 2-sec hold.",t:"main"},
+  {n:"LEFT-arm KB row",s:"3",l:"12kg",r:"12",c:"3-sec descent. 1-sec pause at top. Back flat.",t:"main",inj:true,lid:"kb-row-single"},
+  {n:"RIGHT-arm KB row",s:"3",l:"12kg",r:"12",c:"Always matches LEFT load.",t:"main",lid:"kb-row-single"},
+  {n:"Explosive push-up",s:"3",l:"BW",r:"10",c:"Max height each rep. Soft elbow landing.",t:"main",lid:"push-up-exp"},
+  {n:"KB swings",s:"3",l:"12kg",r:"15",c:"ALL power from the hips. Arms are just ropes.",t:"main",lid:"kb-swing"},
+  {n:"Pallof press (each side)",s:"3",l:"Band",r:"12 ea",c:"Brace core BEFORE pressing. Zero rotation.",t:"main",lid:"pallof"},
+  {n:"Dead bug + arm extension",s:"3",l:"BW",r:"10 ea",c:"Lower back FLAT. 3 sec out, 2-sec hold.",t:"main",lid:"dead-bug"},
   {n:"Mobility block + cool-down",s:"—",l:"—",r:"30 min",t:"block"},
 ],
 P2:[
   {n:"Warm-up — Cat-cow, 90/90 hip, arm/wrist circles, box breathing",s:"—",l:"BW",r:"7 min",t:"block"},
-  {n:"LEFT-arm KB row",s:"4",l:"14kg",r:"12",c:"3-sec descent. 1-sec pause at top. Back flat.",t:"main",inj:true},
-  {n:"RIGHT-arm KB row",s:"4",l:"14kg",r:"12",c:"Always matches LEFT load.",t:"main"},
-  {n:"Explosive push-up",s:"4",l:"BW",r:"12–15",c:"Max height. Soft elbow landing.",t:"main"},
-  {n:"KB swings",s:"4",l:"14kg",r:"15",c:"Hip drive only — not the arms.",t:"main"},
-  {n:"Pallof press (each side)",s:"4",l:"Band",r:"12 ea",c:"Brace core BEFORE pressing. Zero rotation.",t:"main"},
-  {n:"Dead bug + arm extension",s:"4",l:"BW",r:"10 ea",c:"Lower back flat. 3 sec out, 2-sec hold.",t:"main"},
+  {n:"LEFT-arm KB row",s:"4",l:"14kg",r:"12",c:"3-sec descent. 1-sec pause at top. Back flat.",t:"main",inj:true,lid:"kb-row-single"},
+  {n:"RIGHT-arm KB row",s:"4",l:"14kg",r:"12",c:"Always matches LEFT load.",t:"main",lid:"kb-row-single"},
+  {n:"Explosive push-up",s:"4",l:"BW",r:"12–15",c:"Max height. Soft elbow landing.",t:"main",lid:"push-up-exp"},
+  {n:"KB swings",s:"4",l:"14kg",r:"15",c:"Hip drive only — not the arms.",t:"main",lid:"kb-swing"},
+  {n:"Pallof press (each side)",s:"4",l:"Band",r:"12 ea",c:"Brace core BEFORE pressing. Zero rotation.",t:"main",lid:"pallof"},
+  {n:"Dead bug + arm extension",s:"4",l:"BW",r:"10 ea",c:"Lower back flat. 3 sec out, 2-sec hold.",t:"main",lid:"dead-bug"},
   {n:"Mobility block + cool-down",s:"—",l:"—",r:"30 min",t:"block"},
 ],
 P3:[
   {n:"Warm-up — Cat-cow, 90/90 hip, arm/wrist circles, box breathing",s:"—",l:"BW",r:"7 min",t:"block"},
-  {n:"LEFT-arm KB row",s:"5",l:"18kg",r:"12",c:"3-sec descent. 1-sec pause at top. Back flat.",t:"main",inj:true},
-  {n:"RIGHT-arm KB row",s:"5",l:"18kg",r:"12",c:"Always matches LEFT load. No exceptions.",t:"main"},
-  {n:"Explosive push-up",s:"5",l:"BW",r:"15–20",c:"Max height on each rep. Soft elbow landing.",t:"main"},
-  {n:"KB swings",s:"5",l:"20kg",r:"15",c:"Hip drive only. Glutes squeezed at top.",t:"main"},
-  {n:"Pallof press (each side)",s:"5",l:"Band",r:"12 ea",c:"Brace core BEFORE pressing. No rotation.",t:"main"},
-  {n:"Dead bug + arm extension",s:"5",l:"BW",r:"10 ea",c:"Lower back FLAT. Slow — 3 sec out.",t:"main"},
+  {n:"LEFT-arm KB row",s:"5",l:"18kg",r:"12",c:"3-sec descent. 1-sec pause at top. Back flat.",t:"main",inj:true,lid:"kb-row-single"},
+  {n:"RIGHT-arm KB row",s:"5",l:"18kg",r:"12",c:"Always matches LEFT load.",t:"main",lid:"kb-row-single"},
+  {n:"Explosive push-up",s:"5",l:"BW",r:"15–20",c:"Max height on each rep. Soft elbow landing.",t:"main",lid:"push-up-exp"},
+  {n:"KB swings",s:"5",l:"20kg",r:"15",c:"Hip drive only. Glutes squeezed at top.",t:"main",lid:"kb-swing"},
+  {n:"Pallof press (each side)",s:"5",l:"Band",r:"12 ea",c:"Brace core BEFORE pressing. No rotation.",t:"main",lid:"pallof"},
+  {n:"Dead bug + arm extension",s:"5",l:"BW",r:"10 ea",c:"Lower back FLAT. Slow — 3 sec out.",t:"main",lid:"dead-bug"},
   {n:"Mobility block + cool-down",s:"—",l:"—",r:"30 min",t:"block"},
 ]},
 "Dual-Sport Power":{
 P1:[
   {n:"Warm-up",s:"—",l:"BW",r:"7 min",t:"block"},
-  {n:"Jump squat + 180° rotation",s:"3",l:"BW",r:"8",c:"Squat deep first. Rotate in air. Stick the landing soft.",t:"main"},
-  {n:"Lateral bounds",s:"3",l:"BW",r:"30 sec",c:"Stick each landing 1 sec. Land on bent knee.",t:"main"},
-  {n:"LEFT explosive serve shadow",s:"3",l:"BW",r:"30 sec",c:"Full speed. Trophy position. Full follow-through.",t:"main",inj:true},
-  {n:"Pop-up to squat",s:"3",l:"BW",r:"10",c:"One explosive movement. Hold the squat 1 sec.",t:"main"},
-  {n:"Rotational bounds",s:"3",l:"BW",r:"30 sec",c:"90° hip rotation per bound. Hips lead, arms follow.",t:"main"},
+  {n:"Jump squat + 180° rotation",s:"3",l:"BW",r:"8",c:"Squat deep first. Rotate in air. Stick landing soft.",t:"main",lid:"jump-squat"},
+  {n:"Lateral bounds",s:"3",l:"BW",r:"30 sec",c:"Stick each landing 1 sec. Land on bent knee.",t:"main",lid:"lateral-bounds"},
+  {n:"LEFT explosive serve shadow",s:"3",l:"BW",r:"30 sec",c:"Full speed. Trophy position. Full follow-through.",t:"main",inj:true,lid:"serve-shadow"},
+  {n:"Pop-up to squat",s:"3",l:"BW",r:"10",c:"One explosive movement. Hold the squat 1 sec.",t:"main",lid:"popup-squat"},
+  {n:"Rotational bounds",s:"3",l:"BW",r:"30 sec",c:"90° hip rotation per bound. Hips lead, arms follow.",t:"main",lid:"rot-bounds"},
   {n:"Cool-down + mobility",s:"—",l:"—",r:"10 min",t:"block"},
 ],
 P2:[
   {n:"Warm-up",s:"—",l:"BW",r:"7 min",t:"block"},
-  {n:"Jump squat + 180° rotation",s:"4",l:"BW",r:"10",c:"Squat deep. Rotate in air. Soft landing.",t:"main"},
-  {n:"Lateral bounds + crossover",s:"4",l:"BW",r:"40 sec",c:"Stick each landing 1 sec. Crossover step added.",t:"main"},
-  {n:"LEFT explosive serve shadow",s:"4",l:"BW",r:"40 sec",c:"Full speed. Trophy position. Full follow-through.",t:"main",inj:true},
-  {n:"Pop-up to squat",s:"4",l:"BW",r:"10",c:"One explosive movement. Hold squat 1 sec.",t:"main"},
-  {n:"Rotational bounds",s:"4",l:"BW",r:"40 sec",c:"Full 90° hip rotation. Control every landing.",t:"main"},
+  {n:"Jump squat + 180° rotation",s:"4",l:"BW",r:"10",c:"Squat deep. Rotate in air. Soft landing.",t:"main",lid:"jump-squat"},
+  {n:"Lateral bounds + crossover",s:"4",l:"BW",r:"40 sec",c:"Stick each landing 1 sec. Crossover step added.",t:"main",lid:"lateral-bounds"},
+  {n:"LEFT explosive serve shadow",s:"4",l:"BW",r:"40 sec",c:"Full speed. Trophy position. Full follow-through.",t:"main",inj:true,lid:"serve-shadow"},
+  {n:"Pop-up to squat",s:"4",l:"BW",r:"10",c:"One explosive movement. Hold squat 1 sec.",t:"main",lid:"popup-squat"},
+  {n:"Rotational bounds",s:"4",l:"BW",r:"40 sec",c:"Full 90° hip rotation. Control every landing.",t:"main",lid:"rot-bounds"},
   {n:"Cool-down + mobility",s:"—",l:"—",r:"10 min",t:"block"},
 ],
 P3:[
   {n:"Warm-up",s:"—",l:"BW",r:"7 min",t:"block"},
-  {n:"Jump squat + 180° rotation",s:"5",l:"BW",r:"12",c:"Maximum power. Stick every landing.",t:"main"},
-  {n:"Lateral bounds + crossover",s:"5",l:"BW",r:"45 sec",c:"Max distance per bound. Stick the landing.",t:"main"},
-  {n:"LEFT explosive serve shadow",s:"5",l:"BW",r:"45 sec",c:"Full speed. Full follow-through. Stop if elbow pain.",t:"main",inj:true},
-  {n:"Pop-up to squat",s:"5",l:"BW",r:"12",c:"One explosive movement. Hold squat 1 sec.",t:"main"},
-  {n:"Rotational bounds",s:"5",l:"BW",r:"45 sec",c:"Full 90° hip rotation. Control every landing.",t:"main"},
+  {n:"Jump squat + 180° rotation",s:"5",l:"BW",r:"12",c:"Maximum power. Stick every landing.",t:"main",lid:"jump-squat"},
+  {n:"Lateral bounds + crossover",s:"5",l:"BW",r:"45 sec",c:"Max distance per bound. Stick the landing.",t:"main",lid:"lateral-bounds"},
+  {n:"LEFT explosive serve shadow",s:"5",l:"BW",r:"45 sec",c:"Full speed. Full follow-through. Stop if elbow pain.",t:"main",inj:true,lid:"serve-shadow"},
+  {n:"Pop-up to squat",s:"5",l:"BW",r:"12",c:"One explosive movement. Hold squat 1 sec.",t:"main",lid:"popup-squat"},
+  {n:"Rotational bounds",s:"5",l:"BW",r:"45 sec",c:"Full 90° hip rotation. Control every landing.",t:"main",lid:"rot-bounds"},
   {n:"Cool-down + mobility",s:"—",l:"—",r:"10 min",t:"block"},
 ]},
 "Grip + Rotational":{
 P1:[
   {n:"Warm-up",s:"—",l:"BW",r:"7 min",t:"block"},
-  {n:"Single-KB alternating row (L first)",s:"3",l:"12kg",r:"12 ea",c:"LEFT arm first every set. Set KB down between arms.",t:"main",inj:true},
-  {n:"KB press (each arm, L first)",s:"3",l:"12kg",r:"10 ea",c:"Wrist straight. Ear near bicep at lockout.",t:"main",inj:true},
-  {n:"Farmer's carry — 30s right / 30s left",s:"3",l:"12kg",r:"60 sec",c:"No lean. Tall posture. Right hand first every set.",t:"main"},
-  {n:"Suitcase carry (each side)",s:"3",l:"12kg",r:"45 sec ea",c:"Anti-lateral lean — do NOT tilt toward the weight.",t:"main"},
-  {n:"LEFT wrist curls — band",s:"2",l:"Band",r:"15",c:"Seated. Forearm on thigh. 3-sec eccentric. SLOW.",t:"main",inj:true},
-  {n:"LEFT wrist extensions — band",s:"2",l:"Band",r:"15",c:"Palm down. 3-sec eccentric. Stop at any elbow pain.",t:"main",inj:true},
+  {n:"Single-KB alternating row (L first)",s:"3",l:"12kg",r:"12 ea",c:"LEFT arm first every set. Set KB down between arms.",t:"main",inj:true,lid:"kb-row-alt"},
+  {n:"KB press (each arm, L first)",s:"3",l:"12kg",r:"10 ea",c:"Wrist straight. Ear near bicep at lockout.",t:"main",inj:true,lid:"kb-press"},
+  {n:"Farmer's carry — 30s right / 30s left",s:"3",l:"12kg",r:"60 sec",c:"No lean. Tall posture. Right hand first.",t:"main",lid:"farmer-carry"},
+  {n:"Suitcase carry (each side)",s:"3",l:"12kg",r:"45 sec ea",c:"Anti-lateral lean — do NOT tilt toward the weight.",t:"main",lid:"suitcase-carry"},
+  {n:"LEFT wrist curls — band",s:"2",l:"Band",r:"15",c:"Seated. Forearm on thigh. 3-sec eccentric. SLOW.",t:"main",inj:true,lid:"wrist-curls"},
+  {n:"LEFT wrist extensions — band",s:"2",l:"Band",r:"15",c:"Palm down. 3-sec eccentric. Stop at elbow pain.",t:"main",inj:true,lid:"wrist-ext"},
   {n:"Mobility block + cool-down",s:"—",l:"—",r:"27 min",t:"block"},
 ],
 P2:[
   {n:"Warm-up",s:"—",l:"BW",r:"7 min",t:"block"},
-  {n:"LEFT-arm KB snatch",s:"4",l:"12kg",r:"6",c:"Keep KB close to body. Punch through handle at chest height.",t:"main",inj:true},
-  {n:"RIGHT-arm KB snatch",s:"4",l:"12kg",r:"6",c:"Always matches LEFT load.",t:"main"},
-  {n:"Farmer's carry — 37.5s right / 37.5s left",s:"4",l:"14kg",r:"75 sec",c:"No lean. Set down cleanly to switch hands.",t:"main"},
-  {n:"Suitcase carry (each side)",s:"4",l:"14kg",r:"60 sec ea",c:"Anti-lateral lean — do NOT tilt.",t:"main"},
-  {n:"LEFT wrist curls — 12kg fingertip grip",s:"3",l:"12kg*",r:"15",c:"FINGERTIP GRIP ONLY. Do not full-grip the handle. 3-sec eccentric.",t:"main",inj:true},
-  {n:"LEFT wrist extensions — 12kg fingertip grip",s:"3",l:"12kg*",r:"15",c:"Palm down. Fingertip only. 3-sec eccentric.",t:"main",inj:true},
+  {n:"LEFT-arm KB snatch",s:"4",l:"12kg",r:"6",c:"Keep KB close. Punch through handle at chest height.",t:"main",inj:true,lid:"kb-snatch"},
+  {n:"RIGHT-arm KB snatch",s:"4",l:"12kg",r:"6",c:"Always matches LEFT load.",t:"main",lid:"kb-snatch"},
+  {n:"Farmer's carry — 37.5s right / 37.5s left",s:"4",l:"14kg",r:"75 sec",c:"No lean. Set down cleanly to switch hands.",t:"main",lid:"farmer-carry"},
+  {n:"Suitcase carry (each side)",s:"4",l:"14kg",r:"60 sec ea",c:"Anti-lateral lean — do NOT tilt.",t:"main",lid:"suitcase-carry"},
+  {n:"LEFT wrist curls — 12kg fingertip",s:"3",l:"12kg*",r:"15",c:"FINGERTIP GRIP ONLY. 3-sec eccentric.",t:"main",inj:true,lid:"wrist-curls"},
+  {n:"LEFT wrist extensions — 12kg fingertip",s:"3",l:"12kg*",r:"15",c:"Palm down. Fingertip only. 3-sec eccentric.",t:"main",inj:true,lid:"wrist-ext"},
   {n:"Mobility block + cool-down",s:"—",l:"—",r:"27 min",t:"block"},
 ],
 P3:[
   {n:"Warm-up",s:"—",l:"BW",r:"7 min",t:"block"},
-  {n:"LEFT-arm KB snatch",s:"4",l:"16kg",r:"8",c:"Keep KB close. Punch through handle smoothly.",t:"main",inj:true},
-  {n:"RIGHT-arm KB snatch",s:"4",l:"16kg",r:"8",c:"Always matches LEFT load.",t:"main"},
-  {n:"Farmer's carry — 45s right / 45s left",s:"4",l:"20kg",r:"90 sec",c:"No lean. Tall posture throughout.",t:"main"},
-  {n:"Suitcase carry (each side)",s:"4",l:"20kg",r:"75 sec ea",c:"Anti-lateral lean. If leaning — drop the load.",t:"main"},
-  {n:"LEFT wrist curls — 12kg fingertip grip",s:"3",l:"12kg*",r:"20",c:"FINGERTIP GRIP ONLY. 3-sec eccentric.",t:"main",inj:true},
-  {n:"LEFT wrist extensions — 12kg fingertip grip",s:"3",l:"12kg*",r:"20",c:"Palm down. Fingertip only. 3-sec eccentric.",t:"main",inj:true},
-  {n:"Rotational core work (band)",s:"3",l:"Band",r:"12 ea",c:"Hips initiate rotation. Control the return.",t:"main"},
+  {n:"LEFT-arm KB snatch",s:"4",l:"16kg",r:"8",c:"Keep KB close. Punch through handle smoothly.",t:"main",inj:true,lid:"kb-snatch"},
+  {n:"RIGHT-arm KB snatch",s:"4",l:"16kg",r:"8",c:"Always matches LEFT load.",t:"main",lid:"kb-snatch"},
+  {n:"Farmer's carry — 45s right / 45s left",s:"4",l:"20kg",r:"90 sec",c:"No lean. Tall posture throughout.",t:"main",lid:"farmer-carry"},
+  {n:"Suitcase carry (each side)",s:"4",l:"20kg",r:"75 sec ea",c:"Anti-lateral lean. If leaning — drop the load.",t:"main",lid:"suitcase-carry"},
+  {n:"LEFT wrist curls — 12kg fingertip",s:"3",l:"12kg*",r:"20",c:"FINGERTIP GRIP ONLY. 3-sec eccentric.",t:"main",inj:true,lid:"wrist-curls"},
+  {n:"LEFT wrist extensions — 12kg fingertip",s:"3",l:"12kg*",r:"20",c:"Palm down. Fingertip only. 3-sec eccentric.",t:"main",inj:true,lid:"wrist-ext"},
+  {n:"Rotational core work (band)",s:"3",l:"Band",r:"12 ea",c:"Hips initiate rotation. Control the return.",t:"main",lid:"rot-core"},
   {n:"Mobility block + cool-down",s:"—",l:"—",r:"27 min",t:"block"},
 ]},
 "Dedicated Mobility":{
 P1:[
-  {n:"Sleeper stretch — LEFT arm",s:"3",l:"—",r:"75 sec",c:"Lie on left side. Right hand gently presses left wrist down. Shoulder blade stable.",t:"main",inj:true},
-  {n:"90/90 hip stretch (each side)",s:"3",l:"—",r:"75 sec",c:"Sit tall. Hinge forward over front shin. Don't tilt hips.",t:"main"},
-  {n:"Pigeon pose (each side)",s:"2",l:"—",r:"90 sec",c:"Square hips to floor. Walk hands forward, breathe into resistance.",t:"main"},
-  {n:"Couch stretch (each side)",s:"2",l:"—",r:"75 sec",c:"Drive hips forward. Squeeze rear glute. Torso upright.",t:"main"},
-  {n:"Child's pose",s:"2",l:"—",r:"60 sec",c:"Expand the back ribs on each inhale.",t:"main"},
-  {n:"Box breathing + meditation",s:"—",l:"—",r:"9 min",c:"4 in – 4 hold – 4 out – 4 hold. Extend as capacity grows.",t:"block"},
+  {n:"Sleeper stretch — LEFT arm",s:"3",l:"—",r:"75 sec",c:"Posterior shoulder capsule. No shrugging.",t:"main",inj:true,lid:"sleeper"},
+  {n:"90/90 hip stretch (each side)",s:"3",l:"—",r:"75 sec",c:"Sit tall. Hinge over front shin. Don't tilt hips.",t:"main",lid:"9090"},
+  {n:"Pigeon pose (each side)",s:"2",l:"—",r:"90 sec",c:"Square hips to floor. Walk hands forward.",t:"main",lid:"pigeon"},
+  {n:"Couch stretch (each side)",s:"2",l:"—",r:"75 sec",c:"Drive hips forward. Squeeze rear glute.",t:"main",lid:"couch"},
+  {n:"Child's pose",s:"2",l:"—",r:"60 sec",c:"Expand back ribs on each inhale.",t:"main"},
+  {n:"Box breathing + meditation",s:"—",l:"—",r:"9 min",c:"4-4-4-4 count. Extend as capacity grows.",t:"block",lid:"box-breathing"},
 ],
 P2:[
   {n:"Phase 1 stretches + thoracic rotations",s:"3",l:"—",r:"60 sec ea",c:"All Phase 1 stretches plus thoracic rotation.",t:"main"},
-  {n:"Foam rolling — upper body, quads, glutes",s:"—",l:"—",r:"3 min",c:"Slow rolls. Pause 20–30 sec on tender spots.",t:"main"},
-  {n:"Frog pose — deep hip mobility",s:"3",l:"—",r:"90 sec",c:"Knees wide, toes out. Sink hips toward floor. Lower back neutral.",t:"main"},
-  {n:"Wrist / ankle ROM work",s:"—",l:"—",r:"3 min",c:"Gentle full-range circles each direction.",t:"main"},
-  {n:"Extended breathing + meditation",s:"—",l:"—",r:"15 min",c:"5-5-5-5 count. Extend to 6-6-6-6 as capacity builds.",t:"block"},
+  {n:"Foam rolling (upper body, quads, glutes)",s:"—",l:"—",r:"3 min",c:"Slow rolls. Pause 20–30 sec on tender spots.",t:"main"},
+  {n:"Frog pose — deep hip mobility",s:"3",l:"—",r:"90 sec",c:"Knees wide, toes out. Sink hips toward floor.",t:"main"},
+  {n:"Wrist / ankle ROM work",s:"—",l:"—",r:"3 min",c:"Gentle full-range circles.",t:"main"},
+  {n:"Extended breathing + meditation",s:"—",l:"—",r:"15 min",c:"5-5-5-5 count.",t:"block",lid:"box-breathing"},
 ],
 P3:[
-  {n:"All stretches at MAXIMUM depth",s:"—",l:"—",r:"—",c:"Push range beyond Phase 2. Never force past sharp pain.",t:"main"},
+  {n:"All stretches at MAXIMUM depth",s:"—",l:"—",r:"—",c:"Push range beyond Phase 2 depth.",t:"main"},
   {n:"Aggressive foam roll + lacrosse ball",s:"—",l:"—",r:"8 min",c:"Glutes, thoracic spine, IT band.",t:"main"},
-  {n:"Extreme mobility — splits, deep squat",s:"—",l:"—",r:"6 min",c:"Push depth. Discomfort OK. Sharp pain is not.",t:"main"},
-  {n:"Balance & proprioceptive work",s:"—",l:"—",r:"5 min",c:"Single-leg balance eyes open then closed. 30 sec each.",t:"main"},
-  {n:"Extended breathing + full meditation",s:"—",l:"—",r:"19 min",c:"6-6-6-6 count. Full body scan.",t:"block"},
+  {n:"Extreme mobility — splits, deep squat",s:"—",l:"—",r:"6 min",c:"Push depth. Sharp pain is a stop signal.",t:"main"},
+  {n:"Balance & proprioceptive work",s:"—",l:"—",r:"5 min",c:"Single-leg balance eyes open then closed.",t:"main"},
+  {n:"Extended breathing + full meditation",s:"—",l:"—",r:"19 min",c:"6-6-6-6 count. Full body scan.",t:"block",lid:"box-breathing"},
 ]}};
 
 const EQUIP=[
-  {w:"12 kg",p:"All phases",r:"Rows · Swings · Press · Carries · Snatch (intro) · Wrist rehab fingertip"},
+  {w:"12 kg",p:"All phases",r:"Rows · Swings · Press · Carries · Snatch intro · Wrist rehab (fingertip)"},
   {w:"14 kg",p:"Phase 2",r:"KB rows · KB swings · KB press · Farmer's & suitcase carry"},
   {w:"16 kg",p:"Phase 3",r:"Single-arm KB snatch (Session C)"},
   {w:"18 kg",p:"Phase 3",r:"Single-arm KB row (Session A, 5×12)"},
@@ -262,7 +431,7 @@ const EQUIP=[
   {w:"22 kg",p:"Reserve",r:"Available if strength exceeds programme targets in Wk 11–12"},
 ];
 
-let S={day:1,tab:"session"};
+let S={day:1,tab:"session",libSearch:"",libFilter:"all",libOpen:{}};
 
 function di(d){
   const idx=(d-1)%7,wk=Math.ceil(d/7),ph=PW(wk),st=ST[idx];
@@ -276,6 +445,8 @@ function fmtDate(dt){
 }
 function loadLog(d){try{const s=localStorage.getItem("atr_"+d);return s?JSON.parse(s):{}}catch{return{}}}
 function saveLog(d,data){try{localStorage.setItem("atr_"+d,JSON.stringify(data))}catch{}}
+function loadImg(id){try{return localStorage.getItem("atr_img_"+id)||null}catch{return null}}
+function saveImg(id,data){try{localStorage.setItem("atr_img_"+id,data)}catch{alert("Image too large to store. Try a smaller file.");}}
 function getPct(d){
   const log=loadLog(d),info=di(d);
   if(info.isRest)return log.done?100:0;
@@ -286,21 +457,16 @@ function getPct(d){
   const done=main.filter((_,i)=>log.ex&&log.ex[i]&&log.ex[i].done).length;
   return Math.round(done/main.length*100);
 }
-function todayDay(){
-  const d=Math.floor((new Date()-PS)/86400000)+1;
-  return Math.max(1,Math.min(84,d));
-}
+function todayDay(){return Math.max(1,Math.min(84,Math.floor((new Date()-PS)/86400000)+1));}
 
 function ring(pct){
-  const r=18,c=22,circ=2*Math.PI*r;
-  const dash=(pct/100*circ).toFixed(1);
-  const gap=(circ-dash).toFixed(1);
-  const col=pct===100?"var(--color-success-text)":pct>50?"var(--color-warning-text)":"var(--color-border-secondary)";
+  const r=18,c=22,ci=2*Math.PI*r,da=(pct/100*ci).toFixed(1),ga=(ci-da).toFixed(1);
+  const col=pct===100?"var(--ok-tx)":pct>50?"var(--warn-tx)":"var(--bd2)";
   return`<svg width="44" height="44" viewBox="0 0 44 44">
-    <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--color-border)" stroke-width="3"/>
+    <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--bd)" stroke-width="3"/>
     <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="3"
-      stroke-dasharray="${dash} ${gap}" stroke-linecap="round" transform="rotate(-90 ${c} ${c})"/>
-    <text x="${c}" y="${c+4}" text-anchor="middle" font-size="10" font-weight="500" fill="var(--color-text)">${pct}%</text>
+      stroke-dasharray="${da} ${ga}" stroke-linecap="round" transform="rotate(-90 ${c} ${c})"/>
+    <text x="${c}" y="${c+4}" text-anchor="middle" font-size="10" font-weight="500" fill="var(--tx)">${pct}%</text>
   </svg>`;
 }
 
@@ -310,39 +476,37 @@ function renderStats(){
   return`<div class="top-bar">
     <div class="stat"><div class="stat-label">Viewing</div><div class="stat-value">Day ${S.day}</div><div class="stat-sub">Week ${info.wk}/12 · ${info.ph}</div></div>
     <div class="stat"><div class="stat-label">Today</div><div class="stat-value">Day ${td}</div><div class="stat-sub">${fmtDate(new Date())}</div></div>
-    <div class="stat"><div class="stat-label">Sessions logged</div><div class="stat-value">${logged}</div><div class="stat-sub">of 84 days</div></div>
+    <div class="stat"><div class="stat-label">Logged</div><div class="stat-value">${logged}</div><div class="stat-sub">of 84 sessions</div></div>
     <div class="stat"><div class="stat-label">Progress</div><div class="stat-value">${Math.round(Math.max(0,td-1)/84*100)}%</div><div class="stat-sub">${Math.max(0,84-td+1)} days left</div></div>
   </div>`;
 }
 
 function renderWeek(){
-  const info=di(S.day),ws=(info.wk-1)*7+1;
+  const info=di(S.day),ws=(info.wk-1)*7+1,td=todayDay();
   const dl=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-  const td=todayDay();
   let cells="";
   for(let i=0;i<7;i++){
     const d=ws+i;if(d>84)break;
-    const pct=getPct(d),isR=di(d).isRest,isCur=d===S.day,isToday=d===td;
-    const cls="week-day-cell"+(isR?" rest-day":"")+(isCur?" current-view":pct===100?" done":"")+(isToday?" today":"");
-    const dot=pct===100?"done-dot":pct>0?"partial-dot":"";
+    const pct=getPct(d),isR=di(d).isRest,isCur=d===S.day,isTd=d===td;
+    const cls="wdc"+(isR?" rest":"")+(isCur?" cur":pct===100?" done":"")+(isTd?" today":"");
+    const dot=pct===100?" d":pct>0?" p":"";
     cells+=`<div class="${cls}" onclick="gd(${d})">
-      <div class="wd-num">${d}</div>
-      <div class="wd-label">${dl[i]}</div>
-      <div class="wd-dot ${dot}"></div>
+      <div class="wd-n">${d}</div><div class="wd-l">${dl[i]}</div>
+      <div class="wd-dot${dot}"></div>
     </div>`;
   }
-  return`<div class="week-overview">
-    <div class="section-label"><i class="ti ti-calendar" aria-hidden="true"></i> Week ${info.wk} — ${info.ph}</div>
+  return`<div class="week-card">
+    <div style="font-size:12px;font-weight:500;color:var(--tx2);display:flex;align-items:center;gap:6px"><i class="ti ti-calendar" aria-hidden="true"></i> Week ${info.wk} — ${info.ph}</div>
     <div class="week-grid">${cells}</div>
   </div>`;
 }
 
 function renderNav(){
   return`<div class="nav-bar">
-    <button class="nav-btn" onclick="cd(-1)" aria-label="Previous day"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+    <button class="nbtn" onclick="cd(-1)" aria-label="Previous day"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
     <span class="day-label">Day ${S.day} — ${di(S.day).st}</span>
-    <button class="nav-btn" onclick="cd(1)" aria-label="Next day"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
-    <div class="day-jump">
+    <button class="nbtn" onclick="cd(1)" aria-label="Next day"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+    <div class="djump">
       <select onchange="gd(+this.value)" aria-label="Jump to day">
         ${Array.from({length:84},(_,i)=>{const x=di(i+1);return`<option value="${i+1}"${i+1===S.day?" selected":""}>Day ${i+1} — ${x.st} (Wk${x.wk})</option>`;}).join("")}
       </select>
@@ -351,96 +515,81 @@ function renderNav(){
 }
 
 function renderTabs(){
-  const tabs=[["session","ti-clipboard-list","Session"],["history","ti-history","History"],["equip","ti-barbell","Equipment"]];
-  return`<div class="tabs">${tabs.map(([id,ic,lb])=>`<button class="tab${S.tab===id?" active":""}" onclick="st('${id}')" aria-label="${lb}"><i class="ti ${ic}" aria-hidden="true"></i> ${lb}</button>`).join("")}</div>`;
-}
-
-function renderSession(){
-  const info=di(S.day);
-  if(info.isRest){
-    const log=loadLog(info.d),full=info.st==="Full Rest Day";
-    return`<div class="session-card">
-      ${hdr(info)}
-      <div class="rest-card">
-        <i class="ti ${info.icon}" style="font-size:36px;color:var(--color-text-secondary)" aria-hidden="true"></i>
-        <div class="rest-title">${info.st}</div>
-        <div class="rest-desc">${full?"Complete rest — no optional activity today.":"Complete rest, or optional 30-min light walk."}</div>
-        ${!full?`<div class="rest-opt">Optional: foam rolling 10–15 min · Light walk at conversational pace</div>`:""}
-        <label class="rest-check-label">
-          <input type="checkbox" ${log.done?"checked":""} data-d="${info.d}" onchange="logRest(this)" style="width:18px;height:18px;cursor:pointer"/>
-          Mark rest day complete
-        </label>
-      </div>
-      ${painRow(info)}
-      ${notesRow(info)}
-    </div>`;
-  }
-  const exs=(EX[info.st]||{})[info.pk];
-  if(!exs)return`<div class="empty-state">No exercises defined for this session.</div>`;
-  const log=loadLog(info.d),exLog=log.ex||[];
-  const pct=getPct(info.d);
-  let mi=0;
-  const hasInj=exs.some(e=>e.inj);
-  const rows=exs.map(e=>{
-    if(e.t==="block")return`<tr class="block-header"><td colspan="6">${e.n} &nbsp;·&nbsp; ${e.r}</td></tr>`;
-    const idx=mi++;const le=exLog[idx]||{};
-    return`<tr>
-      <td><div class="ex-name">${e.n}${e.c?`<div class="ex-cue">${e.c}</div>`:""}${e.inj?`<div class="ex-inj"><i class="ti ti-alert-triangle" style="font-size:11px" aria-hidden="true"></i> Left arm — monitor pain</div>`:""}</div></td>
-      <td>${e.s}</td>
-      <td><span class="load-badge">${e.l}</span></td>
-      <td>${e.r}</td>
-      <td><input class="log-input" type="text" placeholder="${e.r}" value="${le.actual||""}" data-d="${info.d}" data-i="${idx}" onchange="logA(this)" aria-label="Actual reps for ${e.n}"/></td>
-      <td><input type="checkbox" class="done-check" ${le.done?"checked":""} data-d="${info.d}" data-i="${idx}" onchange="logD(this)" aria-label="Done: ${e.n}"/></td>
-    </tr>`;
-  }).join("");
-  return`<div class="session-card">
-    ${hdr(info,pct)}
-    ${pct===100?`<div class="complete-banner"><i class="ti ti-circle-check" aria-hidden="true"></i> Session complete — great work today!</div>`:""}
-    ${hasInj?`<div class="injury-note"><i class="ti ti-alert-triangle" style="font-size:16px;flex-shrink:0" aria-hidden="true"></i><div>Left arm exercises are flagged below. Stop immediately if you feel sharp, shooting, or burning pain in the left elbow or forearm. Drop load by 20% and reassess.</div></div>`:""}
-    <div style="overflow-x:auto">
-      <table class="ex-table">
-        <thead><tr><th>Exercise</th><th>Sets</th><th>Load</th><th>Target</th><th>Actual</th><th>Done</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-    ${painRow(info)}
-    ${notesRow(info)}
-  </div>`;
+  const tabs=[["session","ti-clipboard-list","Session"],["history","ti-history","History"],["library","ti-books","Exercise library"],["equip","ti-barbell","Equipment"]];
+  return`<div class="tabs">${tabs.map(([id,ic,lb])=>`<button class="tab${S.tab===id?" active":""}" onclick="st('${id}')">${lb}</button>`).join("")}</div>`;
 }
 
 function hdr(info,pct=0){
-  return`<div class="session-header">
+  const pc={"Foundation":"pF","Build":"pB","Integration":"pI"}[info.ph]||"pF";
+  return`<div class="shdr">
     <div>
-      <div class="session-title">
-        <i class="ti ${info.icon}" style="font-size:20px;color:var(--color-text-secondary)" aria-hidden="true"></i>
-        ${info.st}
-        <span class="phase-badge phase-${info.ph}">${info.ph}</span>
-      </div>
-      <div class="session-sub">Day ${info.d} of 84 &nbsp;·&nbsp; Week ${info.wk}/12 &nbsp;·&nbsp; ${fmtDate(info.dt)} &nbsp;·&nbsp; 5:30 AM fasted</div>
+      <div class="stitle"><i class="ti ${info.icon}" style="font-size:20px;color:var(--tx2)" aria-hidden="true"></i>${info.st}<span class="pbadge ${pc}">${info.ph}</span></div>
+      <div class="ssub">Day ${info.d} of 84 · Week ${info.wk}/12 · ${fmtDate(info.dt)} · 5:30 AM fasted</div>
     </div>
-    ${!info.isRest?`<div class="progress-ring-wrap">${ring(pct)}<div class="progress-ring-label">complete</div></div>`:""}
+    ${!info.isRest?`<div class="ring-wrap">${ring(pct)}<div class="ring-lbl">complete</div></div>`:""}
   </div>`;
 }
 
 function painRow(info){
   const log=loadLog(info.d),p=log.pain||0;
-  const cls=p<=2?"pain-ok":p<=5?"pain-warn":"pain-danger";
+  const cls=p<=2?"pok":p<=5?"pwarn":"pdanger";
   const lbl=p===0?"No pain":p<=2?"Mild":p<=5?"Moderate":"High — stop & assess";
   return`<div class="pain-row">
-    <i class="ti ti-activity" style="font-size:16px;color:var(--color-text-secondary)" aria-hidden="true"></i>
-    <span class="pain-label">Left arm pain:</span>
-    <input type="range" min="0" max="10" step="1" value="${p}" data-d="${info.d}" oninput="logP(this)" aria-label="Left arm pain 0–10"/>
-    <span class="pain-val ${cls}" id="pv${info.d}">${p}/10 — ${lbl}</span>
+    <i class="ti ti-activity" style="font-size:16px;color:var(--tx2)" aria-hidden="true"></i>
+    <span class="pain-lbl">Left arm pain:</span>
+    <input type="range" min="0" max="10" step="1" value="${p}" data-d="${info.d}" oninput="logP(this)" aria-label="Left arm pain"/>
+    <span class="pval ${cls}" id="pv${info.d}">${p}/10 — ${lbl}</span>
   </div>`;
 }
 
 function notesRow(info){
   const log=loadLog(info.d);
   return`<div class="notes-row">
-    <i class="ti ti-notes" style="font-size:16px;color:var(--color-text-secondary);margin-top:8px" aria-hidden="true"></i>
-    <textarea class="notes-input" placeholder="Session notes — energy level, pain, form observations, anything..." data-d="${info.d}" oninput="logN(this)">${log.notes||""}</textarea>
-    <button class="save-btn" id="sb${info.d}" onclick="saveSess(${info.d})"><i class="ti ti-device-floppy" aria-hidden="true"></i> Save</button>
+    <i class="ti ti-notes" style="font-size:16px;color:var(--tx2);margin-top:8px" aria-hidden="true"></i>
+    <textarea class="ni" placeholder="Session notes — energy level, pain, form observations..." data-d="${info.d}" oninput="logN(this)">${log.notes||""}</textarea>
+    <button class="sbtn" id="sb${info.d}" onclick="saveSess(${info.d})"><i class="ti ti-device-floppy" aria-hidden="true"></i> Save</button>
   </div>`;
+}
+
+function renderSession(){
+  const info=di(S.day);
+  if(info.isRest){
+    const log=loadLog(info.d),full=info.st==="Full Rest Day";
+    return`<div class="scard">${hdr(info)}
+      <div class="rest-card">
+        <i class="ti ${info.icon}" style="font-size:36px;color:var(--tx2)" aria-hidden="true"></i>
+        <div class="rest-title">${info.st}</div>
+        <div class="rest-desc">${full?"Complete rest — no optional activity today.":"Complete rest or optional 30-min light walk."}</div>
+        ${!full?`<div class="rest-opt">Optional: foam rolling 10–15 min · Light walk at conversational pace</div>`:""}
+        <label class="rcheck"><input type="checkbox" ${log.done?"checked":""} data-d="${info.d}" onchange="logRest(this)" style="width:18px;height:18px;cursor:pointer"/> Mark rest day complete</label>
+      </div>
+      ${painRow(info)}${notesRow(info)}</div>`;
+  }
+  const exs=(EX[info.st]||{})[info.pk];
+  if(!exs)return`<div class="empty">No exercises for this session.</div>`;
+  const log=loadLog(info.d),exLog=log.ex||[];
+  const pct=getPct(info.d);
+  const hasInj=exs.some(e=>e.inj);
+  let mi=0;
+  const rows=exs.map(e=>{
+    if(e.t==="block")return`<tr class="bh"><td colspan="6">${e.n} · ${e.r}</td></tr>`;
+    const idx=mi++;const le=exLog[idx]||{};
+    const libLink=e.lid?`<a href="#" onclick="openLib('${e.lid}');return false;" style="font-size:11px;color:var(--info-tx);text-decoration:none;margin-top:2px;display:inline-flex;align-items:center;gap:3px"><i class="ti ti-book" style="font-size:11px" aria-hidden="true"></i> View guide</a>`:"";
+    return`<tr>
+      <td><div class="en">${e.n}${e.c?`<div class="ec">${e.c}</div>`:""}${e.inj?`<div class="ei"><i class="ti ti-alert-triangle" style="font-size:11px" aria-hidden="true"></i> Left arm — monitor pain</div>`:""}${libLink}</div></td>
+      <td>${e.s}</td><td><span class="lbadge">${e.l}</span></td><td>${e.r}</td>
+      <td><input class="linput" type="text" placeholder="${e.r}" value="${le.actual||""}" data-d="${info.d}" data-i="${idx}" onchange="logA(this)" aria-label="Actual for ${e.n}"/></td>
+      <td><input type="checkbox" class="dcheck" ${le.done?"checked":""} data-d="${info.d}" data-i="${idx}" onchange="logD(this)" aria-label="Done: ${e.n}"/></td>
+    </tr>`;
+  }).join("");
+  return`<div class="scard">${hdr(info,pct)}
+    ${pct===100?`<div class="cbanner"><i class="ti ti-circle-check" aria-hidden="true"></i> Session complete — great work today!</div>`:""}
+    ${hasInj?`<div class="inj-banner"><i class="ti ti-alert-triangle" style="font-size:16px;flex-shrink:0" aria-hidden="true"></i><div>Left arm exercises are flagged. Stop immediately if you feel sharp or burning pain in the left elbow or forearm. Drop load 20% and reassess.</div></div>`:""}
+    <div style="overflow-x:auto"><table class="ext">
+      <thead><tr><th>Exercise</th><th>Sets</th><th>Load</th><th>Target</th><th>Actual</th><th>Done</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    ${painRow(info)}${notesRow(info)}</div>`;
 }
 
 function renderHistory(){
@@ -448,79 +597,175 @@ function renderHistory(){
   for(let d=84;d>=1;d--){
     const pct=getPct(d);if(!pct)continue;
     const info=di(d),log=loadLog(d);
-    const ps=log.pain!=null&&log.pain>0?` · Pain: ${log.pain}/10`:"";
-    html+=`<div class="hist-item" onclick="gd(${d})">
-      <div>
-        <div class="hist-session">Day ${d} — ${info.st}</div>
-        <div class="hist-date">Week ${info.wk} · ${info.ph} · ${fmtDate(info.dt)}${ps}</div>
-        ${log.notes?`<div class="hist-notes">${log.notes.substring(0,70)}${log.notes.length>70?"…":""}</div>`:""}
-      </div>
-      <div class="hist-pct">${pct}%</div>
-    </div>`;
+    const ps=log.pain>0?` · Pain: ${log.pain}/10`:"";
+    html+=`<div class="hitem" onclick="gd(${d})">
+      <div><div class="hs">Day ${d} — ${info.st}</div>
+        <div class="hd">Week ${info.wk} · ${info.ph} · ${fmtDate(info.dt)}${ps}</div>
+        ${log.notes?`<div class="hn">${log.notes.substring(0,70)}${log.notes.length>70?"…":""}</div>`:""}
+      </div><div class="hp">${pct}%</div></div>`;
     count++;
   }
-  if(!count)return`<div class="empty-state"><i class="ti ti-clipboard-x" style="font-size:24px;margin-bottom:8px;display:block" aria-hidden="true"></i>No sessions logged yet.<br>Complete your first session to see history here.</div>`;
-  return`<div class="history-list">${html}</div>`;
+  return count?`<div class="hlist">${html}</div>`:`<div class="empty"><i class="ti ti-clipboard-x" style="font-size:24px;margin-bottom:8px;display:block" aria-hidden="true"></i>No sessions logged yet.</div>`;
+}
+
+/* ─── EXERCISE LIBRARY RENDERER ─────────────────────────────────────── */
+function renderLibrary(){
+  const cats=[
+    {id:"all",label:"All"},
+    {id:"strength",label:"Strength"},
+    {id:"power",label:"Power"},
+    {id:"carry",label:"Carries"},
+    {id:"core",label:"Core"},
+    {id:"rehab",label:"Rehab"},
+    {id:"mobility",label:"Mobility"},
+  ];
+  const search=S.libSearch.toLowerCase();
+  const filtered=LIBRARY.filter(ex=>{
+    const matchCat=S.libFilter==="all"||ex.tags.includes(S.libFilter);
+    const matchSearch=!search||ex.name.toLowerCase().includes(search)||ex.desc.toLowerCase().includes(search)||ex.muscles.toLowerCase().includes(search);
+    return matchCat&&matchSearch;
+  });
+
+  const chips=cats.map(c=>`<button class="fchip${S.libFilter===c.id?" on":""}" onclick="setFilter('${c.id}')">${c.label}</button>`).join("");
+
+  const cards=filtered.map(ex=>{
+    const isOpen=S.libOpen[ex.id]||false;
+    const img=loadImg(ex.id);
+    const tagMap={strength:"tag-strength",power:"tag-power",carry:"tag-carry",mobility:"tag-mobility",rehab:"tag-rehab",core:"tag-core","left-arm":"tag-inj"};
+    const tagLabels={"left-arm":"left arm — monitor","strength":"strength","power":"power","carry":"carry","mobility":"mobility","rehab":"rehab","core":"core"};
+    const tags=ex.tags.map(t=>`<span class="tag ${tagMap[t]||"tag-core"}">${t==="left-arm"?`<i class="ti ti-alert-triangle" style="font-size:10px" aria-hidden="true"></i> `:""}${tagLabels[t]||t}</span>`).join("");
+    const phClass=ex.phase.includes("Foundation")||ex.phase.includes("All")?"pF":ex.phase.includes("2")?"pB":"pI";
+    return`<div class="excard" id="exc-${ex.id}">
+      <div class="excard-hdr" onclick="toggleEx('${ex.id}')">
+        <div>
+          <div class="excard-name">${ex.name}</div>
+          <div class="excard-tags">${tags}<span class="pbadge ${phClass}" style="font-size:10px">${ex.phase}</span></div>
+        </div>
+        <i class="ti ti-chevron-down excard-chevron${isOpen?" open":""}" aria-hidden="true"></i>
+      </div>
+      <div class="excard-body${isOpen?" open":""}">
+        <div class="ex-illus" id="illus-${ex.id}">
+          ${img
+            ?`<img src="${img}" alt="${ex.name} illustration" id="img-${ex.id}"/>`
+            :`<div class="ex-illus-placeholder"><i class="ti ti-camera" aria-hidden="true"></i><span>Illustration space — add your own photo or diagram</span></div>`}
+          <div class="ex-illus-upload">
+            <label class="upload-btn" for="upl-${ex.id}"><i class="ti ti-upload" style="font-size:12px" aria-hidden="true"></i> ${img?"Replace image":"Add image"}</label>
+            <input class="upload-input" type="file" id="upl-${ex.id}" accept="image/*" data-id="${ex.id}" onchange="uploadImg(this)"/>
+          </div>
+        </div>
+        <div class="ex-content">
+          <div class="ex-meta-grid" style="margin-bottom:14px">
+            <div class="ex-meta-item"><div class="ex-meta-label">Primary muscles</div><div class="ex-meta-val">${ex.muscles}</div></div>
+            <div class="ex-meta-item"><div class="ex-meta-label">Sets × Reps</div><div class="ex-meta-val">${ex.sets} × ${ex.reps}</div></div>
+            <div class="ex-meta-item"><div class="ex-meta-label">Load</div><div class="ex-meta-val">${ex.load}</div></div>
+            <div class="ex-meta-item"><div class="ex-meta-label">Phase</div><div class="ex-meta-val">${ex.phase}</div></div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-title"><i class="ti ti-file-description" style="font-size:14px" aria-hidden="true"></i> How to perform</div>
+            <div class="ex-desc">${ex.desc}</div>
+          </div>
+          <div class="ex-section">
+            <div class="ex-section-title"><i class="ti ti-target" style="font-size:14px" aria-hidden="true"></i> Coaching cues</div>
+            <div class="cue-list">${ex.cues.map((c,i)=>`<div class="cue-item"><div class="cue-num">${i+1}</div><div>${c}</div></div>`).join("")}</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  return`<div>
+    <div class="lib-search">
+      <input type="search" placeholder="Search exercises, muscles..." value="${S.libSearch}" oninput="libSearch(this.value)" aria-label="Search exercises"/>
+    </div>
+    <div class="lib-filters">${chips}</div>
+    ${filtered.length===0?`<div class="empty">No exercises match your search.</div>`:`<div class="lib-grid">${cards}</div>`}
+  </div>`;
 }
 
 function renderEquip(){
-  const phC=p=>p==="All phases"?"Foundation":p==="Phase 2"?"Build":"Integration";
-  const kbs=EQUIP.map(e=>`<div class="equip-card">
-    <div class="equip-weight">${e.w}</div>
-    <div class="equip-role">${e.r}</div>
-    <span class="equip-phase phase-${phC(e.p)}">${e.p}</span>
-  </div>`).join("");
+  const phC=p=>p==="All phases"?"pF":p==="Phase 2"?"pB":"pI";
+  const kbs=EQUIP.map(e=>`<div class="ecard"><div class="ew">${e.w}</div><div class="er">${e.r}</div><span class="ep pbadge ${phC(e.p)}">${e.p}</span></div>`).join("");
   return`<div>
-    <div class="equip-section-title"><i class="ti ti-barbell" aria-hidden="true"></i> Kettlebells</div>
-    <div class="equip-grid">${kbs}</div>
-    <div class="equip-section-title"><i class="ti ti-circles-relation" aria-hidden="true"></i> Resistance bands</div>
-    <div class="equip-grid">
-      <div class="equip-card"><div class="equip-weight" style="font-size:15px">Light band</div><div class="equip-role">Phase 1 wrist rehab — loop under foot, palm up/down, slow 3-sec eccentric</div><span class="equip-phase phase-Foundation">Phase 1 only</span></div>
-      <div class="equip-card"><div class="equip-weight" style="font-size:15px">Medium band</div><div class="equip-role">All phases — Pallof press + rotational core work. Anchor at chest height.</div><span class="equip-phase phase-Foundation">All phases</span></div>
+    <div class="esec"><i class="ti ti-barbell" aria-hidden="true"></i> Kettlebells</div>
+    <div class="egrid">${kbs}</div>
+    <div class="esec"><i class="ti ti-circles-relation" aria-hidden="true"></i> Resistance bands</div>
+    <div class="egrid">
+      <div class="ecard"><div class="ew" style="font-size:15px">Light band</div><div class="er">Phase 1 wrist rehab — loop under foot, slow 3-sec eccentric</div><span class="ep pbadge pF">Phase 1 only</span></div>
+      <div class="ecard"><div class="ew" style="font-size:15px">Medium band</div><div class="er">All phases — Pallof press + rotational core work. Anchor at chest height.</div><span class="ep pbadge pF">All phases</span></div>
     </div>
-    <div class="equip-section-title"><i class="ti ti-armchair" aria-hidden="true"></i> Other equipment</div>
-    <div class="equip-grid">
-      <div class="equip-card"><div style="font-weight:500;font-size:14px;margin-bottom:4px">Bench / chair</div><div class="equip-role">KB row support · Wrist rehab seating</div><span class="equip-phase phase-Foundation" style="background:var(--color-danger-bg);color:var(--color-danger-text)">Required</span></div>
-      <div class="equip-card"><div style="font-weight:500;font-size:14px;margin-bottom:4px">Exercise mat</div><div class="equip-role">Dead bugs · Pop-up to squat · All floor mobility</div><span class="equip-phase phase-Foundation" style="background:var(--color-danger-bg);color:var(--color-danger-text)">Required</span></div>
-      <div class="equip-card"><div style="font-weight:500;font-size:14px;margin-bottom:4px">Band anchor</div><div class="equip-role">Door anchor / railing at chest height for Pallof press</div><span class="equip-phase phase-Foundation" style="background:var(--color-danger-bg);color:var(--color-danger-text)">Required</span></div>
-      <div class="equip-card"><div style="font-weight:500;font-size:14px;margin-bottom:4px">Foam roller</div><div class="equip-role">Rest day recovery — quads, glutes, upper back. Phase 2+ mobility sessions.</div><span class="equip-phase phase-Build">Recommended</span></div>
+    <div class="esec"><i class="ti ti-armchair" aria-hidden="true"></i> Other equipment</div>
+    <div class="egrid">
+      <div class="ecard"><div style="font-weight:500;font-size:14px;margin-bottom:4px">Bench / chair</div><div class="er">KB row support · Wrist rehab seating</div><span class="ep" style="background:var(--danger-bg);color:var(--danger-tx)">Required</span></div>
+      <div class="ecard"><div style="font-weight:500;font-size:14px;margin-bottom:4px">Exercise mat</div><div class="er">Dead bugs · Pop-up to squat · All floor mobility</div><span class="ep" style="background:var(--danger-bg);color:var(--danger-tx)">Required</span></div>
+      <div class="ecard"><div style="font-weight:500;font-size:14px;margin-bottom:4px">Band anchor</div><div class="er">Door anchor or railing at chest height for Pallof press</div><span class="ep" style="background:var(--danger-bg);color:var(--danger-tx)">Required</span></div>
+      <div class="ecard"><div style="font-weight:500;font-size:14px;margin-bottom:4px">Foam roller</div><div class="er">Rest day recovery — quads, glutes, upper back</div><span class="ep pbadge pB">Recommended</span></div>
     </div>
   </div>`;
 }
 
 function render(){
-  const content=S.tab==="session"?renderSession():S.tab==="history"?renderHistory():renderEquip();
+  const content=S.tab==="session"?renderSession():S.tab==="history"?renderHistory():S.tab==="library"?renderLibrary():renderEquip();
   document.getElementById("app").innerHTML=`
     <div class="page-title"><i class="ti ti-bolt" aria-hidden="true"></i> 12-Week Training Tracker — Ashwin Samuel Philip</div>
-    ${renderStats()}
-    ${renderWeek()}
-    ${renderNav()}
-    ${renderTabs()}
-    ${content}
-  `;
+    ${renderStats()}${renderWeek()}${renderNav()}${renderTabs()}${content}`;
 }
 
-function cd(delta){S.day=Math.max(1,Math.min(84,S.day+delta));S.tab="session";render();}
+function cd(d){S.day=Math.max(1,Math.min(84,S.day+d));S.tab="session";render();}
 function gd(d){S.day=d;S.tab="session";render();}
-function st(tab){S.tab=tab;render();}
+function st(t){S.tab=t;render();}
+
+function toggleEx(id){
+  S.libOpen[id]=!S.libOpen[id];
+  const body=document.querySelector(`#exc-${id} .excard-body`);
+  const chev=document.querySelector(`#exc-${id} .excard-chevron`);
+  if(body){body.classList.toggle("open",S.libOpen[id]);}
+  if(chev){chev.classList.toggle("open",S.libOpen[id]);}
+}
+function setFilter(f){S.libFilter=f;render();}
+function libSearch(v){S.libSearch=v;render();}
+function openLib(id){
+  S.tab="library";S.libOpen[id]=true;S.libSearch="";S.libFilter="all";
+  render();
+  setTimeout(()=>{const el=document.getElementById("exc-"+id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},100);
+}
+function uploadImg(input){
+  const id=input.dataset.id,file=input.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    saveImg(id,e.target.result);
+    const illus=document.getElementById("illus-"+id);
+    if(illus){
+      const existing=illus.querySelector("img");
+      const placeholder=illus.querySelector(".ex-illus-placeholder");
+      if(existing)existing.src=e.target.result;
+      else{
+        if(placeholder)placeholder.remove();
+        const img=document.createElement("img");
+        img.src=e.target.result;img.alt=id+" illustration";
+        img.style.cssText="width:100%;height:100%;object-fit:contain;padding:8px";
+        illus.insertBefore(img,illus.querySelector(".ex-illus-upload"));
+      }
+      const lbl=illus.querySelector(".upload-btn");
+      if(lbl)lbl.innerHTML='<i class="ti ti-upload" style="font-size:12px"></i> Replace image';
+    }
+  };
+  reader.readAsDataURL(file);
+}
 
 function logD(el){
   const d=+el.dataset.d,i=+el.dataset.i,log=loadLog(d);
   if(!log.ex)log.ex=[];if(!log.ex[i])log.ex[i]={};
   log.ex[i].done=el.checked;saveLog(d,log);
   const pct=getPct(d);
-  const rw=document.querySelector(".progress-ring-wrap");
-  if(rw)rw.innerHTML=ring(pct)+'<div class="progress-ring-label">complete</div>';
-  if(pct===100){
-    const card=document.querySelector(".session-card");
-    if(card&&!card.querySelector(".complete-banner")){
-      const b=document.createElement("div");b.className="complete-banner";
-      b.innerHTML='<i class="ti ti-circle-check" aria-hidden="true"></i> Session complete — great work today!';
-      const inj=card.querySelector(".injury-note");
-      const tbl=card.querySelector("div[style]");
-      const ref=inj||tbl;
-      if(ref)card.insertBefore(b,ref);
-    }
+  const rw=document.querySelector(".ring-wrap");
+  if(rw)rw.innerHTML=ring(pct)+'<div class="ring-lbl">complete</div>';
+  if(pct===100&&!document.querySelector(".cbanner")){
+    const card=document.querySelector(".scard");
+    const b=document.createElement("div");b.className="cbanner";
+    b.innerHTML='<i class="ti ti-circle-check" aria-hidden="true"></i> Session complete — great work today!';
+    const ref=card.querySelector(".inj-banner")||card.querySelector("div[style*=overflow]");
+    if(ref)card.insertBefore(b,ref);
   }
 }
 function logA(el){
@@ -529,13 +774,11 @@ function logA(el){
   log.ex[i].actual=el.value;saveLog(d,log);
 }
 function logP(el){
-  const d=+el.dataset.d,v=+el.value,log=loadLog(d);
-  log.pain=v;saveLog(d,log);
+  const d=+el.dataset.d,v=+el.value,log=loadLog(d);log.pain=v;saveLog(d,log);
   const sp=document.getElementById("pv"+d);
   if(sp){
-    const cls=v<=2?"pain-ok":v<=5?"pain-warn":"pain-danger";
-    const lbl=v===0?"No pain":v<=2?"Mild":v<=5?"Moderate":"High — stop & assess";
-    sp.className="pain-val "+cls;sp.textContent=v+"/10 — "+lbl;
+    sp.className="pval "+(v<=2?"pok":v<=5?"pwarn":"pdanger");
+    sp.textContent=v+"/10 — "+(v===0?"No pain":v<=2?"Mild":v<=5?"Moderate":"High — stop & assess");
   }
 }
 function logN(el){const d=+el.dataset.d,log=loadLog(d);log.notes=el.value;saveLog(d,log);}
